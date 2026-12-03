@@ -1066,6 +1066,9 @@ let saveT=null,rendT=null;
 function status(t){$("#status").textContent=t}
 function save(){syncEv();S.meta=S.meta||{};S.meta.updated=Date.now();clearTimeout(saveT);status("尚未儲存…");saveT=setTimeout(async()=>{const ok=await DB.set("state",S);status(ok?"已自動儲存於此瀏覽器 · "+new Date().toLocaleTimeString("zh-TW"):"⚠ 無法存到瀏覽器，請用「匯出 JSON」備份");updBadge();cloudSoon()},400)}
 function changed(now){save();clearTimeout(rendT);if((typeof MOD!=="undefined"&&MOD!=="dm")||tab==="img"){dmDirty=true;return}if(now)render();else rendT=setTimeout(render,220)}
+/* 內建分類：預定上市商品（資料裡沒有就自動補上，排在最後） */
+const PRE_CAT={id:"pre",name:"預定上市商品",en:"Coming Soon",short:"預定上市",glyph:"預",icon:"k"};
+function ensurePre(cats){if(Array.isArray(cats)&&!cats.some(c=>c&&c.id==="pre"))cats.push(Object.assign({},PRE_CAT));return cats}
 function normalize(d){const b=SAMPLE();d=d&&typeof d==="object"?d:{};const ds=d.settings||{},st=Object.assign({},b.settings,ds);
  st.curSym=Object.assign({},b.settings.curSym,ds.curSym||(ds.currency?{TWD:ds.currency}:{}));st.card=Object.assign({},b.settings.card,ds.card||{});st.card.fs=Object.assign({lbl:"",nm:"",pr:""},st.card.fs||{});
  /* values that end up inside style attributes are clamped, so an edited or foreign JSON file cannot inject markup */
@@ -1090,7 +1093,7 @@ function normalize(d){const b=SAMPLE();d=d&&typeof d==="object"?d:{};const ds=d.
  const products=(Array.isArray(d.products)?d.products:b.products).filter(p=>p&&typeof p==="object").map(p=>{p.id=String(p.id||uid());
   p.stock=p.stock===""||p.stock==null||!isFinite(+p.stock)?null:Math.round(+p.stock);p.safe=p.safe==null||!isFinite(+p.safe)?null:Math.max(0,+p.safe);
   ["img2","img3","img4"].forEach(k=>{if(p[k]&&!okImg(p[k]))delete p[k]});if(p.crop&&typeof p.crop==="object"){const c={};["img","img2","img3","img4"].forEach(k=>{const v=p.crop[k];if(v&&typeof v==="object")c[k]={x:nb(v.x,50,-50,150),y:nb(v.y,50,-50,150),z:nb(v.z,1,.2,5)}});p.crop=c}else delete p.crop;if(p.dmN!=null)p.dmN=Math.max(1,Math.min(4,parseInt(p.dmN)||1));if(p.area!=null){const a=parseFloat(p.area);if(a>0&&a<=50)p.area=a;else delete p.area}if(p.fit!=="contain")delete p.fit;if(p.dmo!=null){const v=parseFloat(p.dmo);if(isFinite(v))p.dmo=v;else delete p.dmo}return p});
- return{settings:st,vendors:Array.isArray(d.vendors)?d.vendors:b.vendors,cats:Array.isArray(d.cats)?d.cats:b.cats,products,
+ return{settings:st,vendors:Array.isArray(d.vendors)?d.vendors:b.vendors,cats:ensurePre(Array.isArray(d.cats)?d.cats:b.cats),products,
   moves:Array.isArray(d.moves)?d.moves:[],sales:Array.isArray(d.sales)?d.sales:[],events:(Array.isArray(d.events)?d.events:Array.isArray(d.products)?[]:b.events).filter(e=>e&&typeof e==="object").map(e=>({id:String(e.id||uid("e")),ev:String(e.ev||""),date:String(e.date||""),booth:String(e.booth||""),hall:String(e.hall||""),fee:nb(e.fee,0,0,1e9),target:nb(e.target,0,0,1e12),costs:(Array.isArray(e.costs)?e.costs:[]).map(c=>({n:String((c&&c.n)||"").slice(0,40),a:nb(c&&c.a,0,0,1e9)}))})),meta:Object.assign({},d.meta&&typeof d.meta==="object"?d.meta:{})}}
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:type+";charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const CURS=[["TWD","新台幣"],["JPY","日圓"],["USD","美元"],["KRW","韓圜"]];
@@ -1395,7 +1398,7 @@ function importCatalog(d){
  const cs=d.settings||{};let add=0,upd=0;
  if(cs.brand)S.settings.brand=cs.brand;if(cs.brandEn)S.settings.brandEn=cs.brandEn;if(cs.logo)S.settings.logo=cs.logo;if(cs.footer)S.settings.footer=cs.footer;
  if(cs.curSym)Object.assign(S.settings.curSym,cs.curSym);else if(cs.currency)S.settings.curSym.TWD=cs.currency;
- if(Array.isArray(d.cats)&&d.cats.length)S.cats=d.cats.map(c=>({id:c.id,name:c.name,short:(S.cats.find(x=>x.id===c.id)||{}).short||"",glyph:c.glyph||(c.name||"?").slice(0,1),icon:c.icon||"b"}));
+ if(Array.isArray(d.cats)&&d.cats.length)S.cats=d.cats.map(c=>({id:c.id,name:c.name,short:(S.cats.find(x=>x.id===c.id)||{}).short||"",glyph:c.glyph||(c.name||"?").slice(0,1),icon:c.icon||"b"}));ensurePre(S.cats);
  d.products.forEach((p,i)=>{const ex=S.products.find(x=>(p.sku&&x.sku===p.sku)||x.id===p.id||x.name===p.name);
   const data={cat:p.cat,name:p.name,en:p.en||"",sku:p.sku||"",price:p.price||"",priceJPY:p.priceJPY||"",priceUSD:p.priceUSD||"",priceKRW:p.priceKRW||"",img:p.img||undefined,headline:p.headline||(p.desc||"").slice(0,60),badge:p.badge||"",order:p.order||i};
   if(ex){Object.assign(ex,data);upd++}else{S.products.push(Object.assign({id:p.id||uid(),on:!p.hidden,feat:false},data));add++}});
