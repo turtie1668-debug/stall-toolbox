@@ -400,13 +400,19 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
 .pc .pr b.kan{font:500 11cqh/1 var(--f-body);letter-spacing:.06em}
 .pc .prw.r .pr b:not(.kan){font-size:8cqh}.pc .prw.r .pr span{font-size:7.4cqh}
 .pc.mono .pr b.kan{font-weight:900}
-.pc .vd{flex:none;height:72%;max-width:44%;background:#fff;color:#111;display:flex;align-items:center;gap:1.6cqw;padding:0 2cqw;overflow:hidden}
+.pc .vd{flex:none;height:min(92%,calc(72% * var(--vdz,1)));max-width:min(64%,calc(46% * var(--vdz,1)));background:#fff;color:#111;display:flex;align-items:center;gap:1.6cqw;padding:0 2cqw;overflow:hidden}
 .pc .vd img{height:88%;max-width:100%;object-fit:contain;display:block}
 .pc .vd .lg{width:auto;height:76%}
 .pc .vd img.mk2{height:76%;width:auto}
 .pc .vd .vt{min-width:0;line-height:1.15;font-family:var(--f-body)}
-.pc .vd .vt b{display:block;font:700 5cqh/1.15 var(--f-body);white-space:nowrap}
-.pc .vd .vt small{display:block;font:700 2.9cqh/1.2 var(--f-display);letter-spacing:.02em;white-space:nowrap}
+.pc .vd .vt b{display:block;font:700 min(calc(5cqh * var(--vdz,1)),calc(3.05cqw * var(--vdz,1)))/1.15 var(--f-body);white-space:nowrap}
+.pc .vd .vt small{display:block;font:700 min(calc(2.9cqh * var(--vdz,1)),calc(1.75cqw * var(--vdz,1)))/1.2 var(--f-display);letter-spacing:.02em;white-space:nowrap}
+.pc.vdm-logo .vd .vt{display:none}.pc.vdm-text .vd .mk2,.pc.vdm-text .vd .lg{display:none}
+.pc.vdm-text .vd .vt b{font-size:min(calc(5.6cqh * var(--vdz,1)),calc(3.9cqw * var(--vdz,1)))}.pc.vdm-text .vd{padding:0 2.4cqw}
+.pc.sq .b{padding:0 2.4cqw 0 5.5cqw;gap:2.4cqw}
+.pc.sq .lbl{left:5.5cqw}.pc.sq .nm{left:5.5cqw;right:5cqw}
+.pc.sq .pr span{font-size:min(9.4cqh,7cqw)}.pc.sq .pr b{font-size:min(10cqh,7.6cqw)}.pc.sq .pr b.kan{font-size:min(11cqh,8.4cqw)}
+.pc.sq .prw .rel{font-size:min(5.4cqh,4cqw)}
 .pc .vd.sep .vt{border-left:.3cqw solid #111;padding-left:1.4cqw}
 /* theme: dark (original card) */
 .pc.dark{background:#111;color:#fff}
@@ -1424,7 +1430,8 @@ function cardHTML(p){const c=S.settings.card,v=vendorOf(p),n=num(PR(p)),nm=c.nam
  const ph=c.photo&&p.img;
  const fs=c.fs||{},fv=k=>parseFloat(fs[k])>0?parseFloat(fs[k]):0,fx=(fv("lbl")?" fl":"")+(fv("nm")?" fn":"")+(fv("pr")?" fp":""),
   fst=(fv("lbl")?";--fs-lbl:"+fv("lbl")+"pt":"")+(fv("nm")?";--fs-nm:"+fv("nm")+"pt":"")+(fv("pr")?";--fs-pr:"+fv("pr")+"pt":"");
- return'<div class="pc '+(c.theme==="mono"?"mono":"dark")+(ph?" hasph":"")+fx+'" style="width:'+c.w+'mm;height:'+c.h+'mm'+fst+'">'+
+ const vdz=Math.max(40,Math.min(160,+c.vdz||100))/100,vdm=c.vdm==="logo"?" vdm-logo":c.vdm==="text"?" vdm-text":"",sq=c.w/c.h<1.45?" sq":"";
+ return'<div class="pc '+(c.theme==="mono"?"mono":"dark")+(ph?" hasph":"")+fx+vdm+sq+'" style="width:'+c.w+'mm;height:'+c.h+'mm;--vdz:'+vdz+fst+'">'+
   '<div class="t"><div class="lbl">'+esc(cardLabel(p))+'</div><div class="rule">'+RULE_L+'<i></i>'+RULE_R+'</div>'+
   '<div class="nm'+(len>22?" xl":len>13?" long":"")+'"><b>'+esc(nm)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':"")+(c.sku&&p.sku?'<small class="sku">'+esc(p.sku)+'</small>':"")+(ph?'':'')+'</div>'+
   (ph?'<div class="ph"><img src="'+esc(p.img)+'" alt=""></div>':"")+'</div>'+
@@ -1458,7 +1465,7 @@ function autoPt(k){const c=S.settings.card,w=+c.w,h=+c.h,qw=w/100,qh=h/100,port=
  if(k==="lbl")return pt(port?Math.min(4.2*qh,7*qw):wide?7*qh:5.6*qh);
  if(k==="nm")return pt(port?Math.min(7.2*qh,13*qw):wide?Math.min(11*qh,5*qw):Math.min(8*qh,7.4*qw));
  return pt(port?Math.min(7.6*qh,12*qw):wide?12*qh:10*qh)}
-const SIZES=[[93,62,"9.3×6.2 預設"],[90,55,"9×5.5 名片"],[85,54,"8.5×5.4 卡片"],[62,93,"6.2×9.3 直式"],[100,40,"10×4 長條"]];
+const SIZES=[[93,62,"9.3×6.2 預設"],[90,55,"9×5.5 名片"],[85,54,"8.5×5.4 卡片"],[65,48,"6.5×4.8 小卡"],[62,93,"6.2×9.3 直式"],[100,40,"10×4 長條"]];
 function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  $("#pane").innerHTML='<div class="hd">預覽</div><div class="cpv" id="cpv"></div>'+
  '<div class="hd">尺寸</div><div class="chips" id="sizes">'+SIZES.map(([w,h,n])=>'<label><input type="radio" name="sz" data-w="'+w+'" data-h="'+h+'"'+(+c.w===w&&+c.h===h?" checked":"")+'>'+n+'</label>').join("")+'</div>'+
@@ -1474,6 +1481,9 @@ function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  '<p class="note">字級單位 pt，留白＝依卡片尺寸自動縮放（灰字為目前自動大小）。</p><div class="fsz">'+
  [["lbl","分類標籤",autoPt("lbl")],["nm","商品名稱",autoPt("nm")],["pr","金額",autoPt("pr")]].map(([k,n,a])=>'<label class="f"><span>'+n+'<em>自動 '+a+'</em></span><input type="number" min="3" max="72" step=".5" data-fs="'+k+'" value="'+esc(c.fs[k]||"")+'" placeholder="自動"></label>').join("")+'</div>'+
  '<div class="row" style="margin:-2px 0 12px"><button class="btn sm ghost" id="fsReset">字級全部改回自動</button></div>'+
+ '<div class="hd">右下角品牌標記</div><div class="cropc"><span>大小</span><input type="range" min="40" max="160" step="5" id="cVdz" value="'+(+c.vdz||100)+'"><output id="cVdzO">'+(+c.vdz||100)+'%</output></div>'+
+ '<div class="chips" id="cVdm" style="margin:6px 0 4px">'+[["both","Logo＋文字"],["logo","只放 Logo"],["text","只放文字"]].map(([k,n])=>'<label><input type="radio" name="vdm" value="'+k+'"'+((c.vdm||"both")===k?" checked":"")+'>'+n+'</label>').join("")+'</div>'+
+ '<p class="note" style="margin-top:0">文字會依卡片尺寸自動縮到放得下；想更大或更小可以拉「大小」。</p>'+
  '<div class="note lnote" style="margin-bottom:8px">分類簡稱：小卡左上角顯示「簡稱 . 子分類」，例如「武器 . 槍」。單一商品可在「商品」編輯裡另外改標籤。</div>'+
  S.cats.map(x=>'<label class="f"><span>'+esc(x.name)+' → 簡稱</span><input type="text" data-cs="'+esc(x.id)+'" value="'+esc(x.short||"")+'" placeholder="'+esc(x.name)+'"></label>').join("")+
  '<div class="hd">幣別</div><div class="two"><label class="f"><span>價格幣別（DM 同步）</span><select id="cCur">'+CURS.map(([k,n])=>'<option value="'+k+'"'+(st.cur===k?" selected":"")+'>'+n+'</option>').join("")+'</select></label><label class="f"><span>小卡價格前綴（空白＝用幣別符號）</span><input type="text" id="cPre" value="'+esc(c.prefix)+'" placeholder="'+esc(CS())+'"></label></div>'+
@@ -1510,6 +1520,8 @@ function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  $("#cMk").onchange=e=>{c.marks=e.target.checked;re()};
  document.querySelectorAll("[data-fs]").forEach(x=>x.oninput=e=>{const v=e.target.value.trim();c.fs[x.dataset.fs]=v&&parseFloat(v)>0?v:"";re()});
  $("#fsReset").onclick=()=>{c.fs={lbl:"",nm:"",pr:""};re(true)};
+ $("#cVdz").oninput=e=>{c.vdz=+e.target.value;$("#cVdzO").textContent=c.vdz+"%";re()};
+ document.querySelectorAll("#cVdm input").forEach(r=>r.onchange=()=>{c.vdm=r.value;re()});
  document.querySelectorAll("[data-cs]").forEach(x=>x.oninput=e=>{catById(x.dataset.cs).short=e.target.value;re()});
  const drawV=()=>{$("#vlist").innerHTML=S.vendors.map((v,i)=>'<div class="vi"><div class="vh"><input type="radio" name="dv" data-dv="'+esc(v.id)+'"'+(st.defVendor===v.id?" checked":"")+' title="預設廠商" style="accent-color:#111"><b style="font-size:.86rem">'+esc(v.name)+'</b>'+(st.defVendor===v.id?'<span class="badge">預設</span>':"")+'<div class="sp"></div><div class="pv">'+(v.logo?'<img src="'+esc(v.logo)+'" alt="">':v.fox?'<span class="lg"></span>':"文字 Logo")+'</div></div>'+
   '<div class="vb"><div class="two"><label class="f"><span>名稱</span><input type="text" data-v="'+i+'" data-k="name" value="'+esc(v.name)+'"></label><label class="f"><span>英文／副標</span><input type="text" data-v="'+i+'" data-k="en" value="'+esc(v.en||"")+'"></label></div>'+
