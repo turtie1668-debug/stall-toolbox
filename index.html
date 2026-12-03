@@ -416,6 +416,17 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
 .cropc output{min-width:2.8em;text-align:right;color:#111;font-weight:700}
 @media(max-width:520px){.phs{grid-template-columns:1fr 1fr}}
 /* 贈品編輯 */
+.gpe{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start;margin-top:8px}
+.gpv2{position:relative;width:84px;height:84px;border:1.5px solid #111;overflow:hidden;background:#fff;display:grid;place-items:center}
+.gpv2 img{position:absolute;inset:0;width:100%;height:100%}
+.gpv2 .plus{font-size:1.6rem;color:#bbb}
+.gpc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.gpill{background:#111!important;color:#fff!important}
+.ghint{font-size:.78rem;font-weight:700;color:#b3261e;padding:2px 0}
+.disc.gift span{display:flex;flex-direction:column}.disc.gift small{font-size:.7rem;color:var(--muted);font-weight:400}
+.disc.gift.out{opacity:.6}
+.gdone{margin:10px auto 0;border:2px solid #111;padding:8px 12px;display:inline-flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;font-size:.95rem}
+.gdone b{background:#111;color:#fff;padding:2px 8px}
 .gift{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .gpv{position:relative;width:72px;height:72px;border:1px solid #111;overflow:hidden;background:#fff;cursor:grab;touch-action:none}
 .gpv img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-select:none}
@@ -472,6 +483,13 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
 .poster .gfs span{width:calc(var(--gfz,10mm)*1.3);height:calc(var(--gfz,10mm)*1.3)}
 .poster .gfs figcaption{font-size:calc(8pt*var(--ofs,1))}
 .pk2.gfc{grid-column:1/-1}
+.pk2.gft .bd{flex-direction:row;align-items:center;justify-content:flex-start;gap:2.4mm}
+.pk2.gft .bd>div{display:flex;flex-direction:column;min-width:0}
+.pk2.gft.wide b{font-size:calc(12pt*var(--ofs,1))}
+.pk2.gft .gph{position:relative;flex:none;width:var(--gpz,16mm);height:var(--gpz,16mm);border:.3mm solid #111;background:#fff;overflow:hidden}
+.pk2.gft .gph img{position:absolute;inset:0;width:100%;height:100%}
+.pk2.gft b{font-size:calc(10.5pt*var(--ofs,1))}
+.gfs .gpf figcaption{max-width:calc(40mm*var(--ofs,1))}
 .pk2.gfc .bd{display:block}
 .pk2.gfc .gfs{margin:0}
 .pk2.gfc .gfs span{width:calc(var(--gfz,10mm)*1.2);height:calc(var(--gfz,10mm)*1.2)}
@@ -989,7 +1007,7 @@ function normalize(d){const b=SAMPLE();d=d&&typeof d==="object"?d:{};const ds=d.
  if(!Array.isArray(ds.rules))st.rules=Array.isArray(d.products)?[]:b.settings.rules;
  st.rules=st.rules.filter(r=>r&&typeof r==="object").map(r=>({min:nb(r.min,0,0,1e9),off:nb(r.off,0,0,1e9),rep:!!r.rep}));
  if(!Array.isArray(ds.promos))st.promos=Array.isArray(d.products)?st.rules.map(r=>({id:uid("pr"),type:"amt",on:true,name:"",scope:"",rep:r.rep,min:r.min,off:r.off})):b.settings.promos;
- st.promos=st.promos.filter(p=>p&&typeof p==="object"&&PROMO_RANK[p.type]!=null).map(p=>({id:String(p.id||uid("pr")),type:p.type,on:p.on!==false,name:String(p.name||"").slice(0,60),scope:String(p.scope||""),rep:!!p.rep,min:nb(p.min,0,0,1e9),off:nb(p.off,0,0,1e9),rate:nb(p.rate,0,0,100),n:nb(p.n,0,0,999),m:nb(p.m,0,0,999),price:nb(p.price,0,0,1e9),items:Array.isArray(p.items)?p.items.map(String):[]}));if(st.promoMode!=="stack")st.promoMode="best";
+ st.promos=st.promos.filter(p=>p&&typeof p==="object"&&PROMO_RANK[p.type]!=null).map(p=>({id:String(p.id||uid("pr")),type:p.type,on:p.on!==false,name:String(p.name||"").slice(0,60),scope:String(p.scope||""),rep:!!p.rep,min:nb(p.min,0,0,1e9),off:nb(p.off,0,0,1e9),rate:nb(p.rate,0,0,100),n:nb(p.n,0,0,999),m:nb(p.m,0,0,999),price:nb(p.price,0,0,1e9),items:Array.isArray(p.items)?p.items.map(String):[],gn:String(p.gn||"").slice(0,30),gq:nb(p.gq,1,1,99),gpid:String(p.gpid||""),gimg:okImg(p.gimg)?p.gimg:"",gcrop:p.gcrop&&typeof p.gcrop==="object"?{x:nb(p.gcrop.x,50,-50,150),y:nb(p.gcrop.y,50,-50,150),z:nb(p.gcrop.z,1,.2,5)}:undefined,gsz:nb(p.gsz,16,8,40)}));if(st.promoMode!=="stack")st.promoMode="best";
  st.posNo=Math.max(0,parseInt(st.posNo)||0);st.safeDef=nb(st.safeDef,5,0,1e6);
  const products=(Array.isArray(d.products)?d.products:b.products).filter(p=>p&&typeof p==="object").map(p=>{p.id=String(p.id||uid());
   p.stock=p.stock===""||p.stock==null||!isFinite(+p.stock)?null:Math.round(+p.stock);p.safe=p.safe==null||!isFinite(+p.safe)?null:Math.max(0,+p.safe);
@@ -1068,9 +1086,9 @@ function bindPhotos(p,re){const box=document.querySelector(".ed .phs");if(!box)r
 
 /* ---------- 贈品小圖 ---------- */
 const giftList=()=>(S.settings.gifts||[]).filter(g=>g.n||g.img);
-function giftsHTML(){const gs=giftList();if(!gs.length)return"";
- return'<div class="gfs">'+gs.map(g=>'<figure>'+(g.img?'<span>'+gimg(g)+'</span>':"")+'<figcaption>'+(g.c?'<em>'+esc(g.c)+'</em>':"")+esc(g.n||"贈品")+'</figcaption></figure>').join("")+'</div>'}
-const giftCard=()=>giftList().length?'<div class="pk2 gfc"><i>贈品</i><div class="bd">'+giftsHTML()+'</div></div>':"";
+function giftsHTML(legacyOnly){const gs=giftList(),gp=legacyOnly?[]:giftPromos().filter(p=>gpImg(p));if(!gs.length&&!gp.length)return"";
+ return'<div class="gfs">'+gp.map(p=>'<figure class="gpf" style="--gfz:'+p.gsz+'mm"><span>'+gpImgTag(p)+'</span><figcaption><em>贈品活動</em>'+esc(promoName(p))+'</figcaption></figure>').join("")+gs.map(g=>'<figure>'+(g.img?'<span>'+gimg(g)+'</span>':"")+'<figcaption>'+(g.c?'<em>'+esc(g.c)+'</em>':"")+esc(g.n||"贈品")+'</figcaption></figure>').join("")+'</div>'}
+const giftCard=()=>giftList().length?'<div class="pk2 gfc"><i>贈品</i><div class="bd">'+giftsHTML(1)+'</div></div>':"";
 const gcr=g=>({crop:{img:g.crop}});
 const gimg=(g,ed)=>'<img src="'+esc(g.img)+'" alt=""'+(ed?' draggable="false"':"")+' style="'+cropCss(gcr(g),"img")+'">';
 function drawGifts(){const box=$("#gifts");if(!box)return;const st=S.settings;st.gifts=st.gifts||[];const n=st.gifts.length;
@@ -1554,7 +1572,7 @@ const byCat=(a,b)=>catOrder(a.cat)-catOrder(b.cat)||((a.order||0)-(b.order||0));
 const tm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
 const dstr=t=>{const d=new Date(t);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const thumb=p=>'<span class="xth">'+(p&&p.img?'<img src="'+esc(p.img)+'" alt="">':ico(catById(p&&p.cat).icon))+'</span>';
-const MOVE_T={in:["進","進貨"],count:["盤","盤點"],ret:["退","退貨"],waste:["廢","報廢"],sale:["銷","銷售"],void:["回","撤銷"]};
+const MOVE_T={in:["進","進貨"],count:["盤","盤點"],ret:["退","退貨"],waste:["廢","報廢"],sale:["銷","銷售"],void:["回","撤銷"],gift:["贈","贈品"]};
 
 /* every stock change goes through here and is logged */
 function stockMove(p,type,qty,o){o=o||{};const before=p.stock==null?null:+p.stock,cb=p.cost||"";
@@ -1578,7 +1596,7 @@ function loadEv(id){const e=(S.events||[]).find(x=>x.id===id);if(!e)return;const
 const evExp=e=>e?(+e.fee||0)+(e.costs||[]).reduce((a,c)=>a+(+c.a||0),0):0;
 const saleKey=s=>s.evId?"id:"+s.evId:(s.ev+"|"+s.date);
 function evOfKey(k){if(!k||k==="today"||k==="all")return null;if(k.startsWith("id:"))return(S.events||[]).find(e=>e.id===k.slice(3))||null;return(S.events||[]).find(e=>(e.ev+"|"+e.date)===k)||null}
-function evFin(ss,e){const rev=ss.reduce((a,s)=>a+s.total,0),cost=ss.reduce((a,s)=>a+s.lines.reduce((b,l)=>b+(l.cost||0)*l.qty,0),0),disc=ss.reduce((a,s)=>a+(+s.disc||0),0),gp=rev-cost,exp=evExp(e),net=gp-exp,tgt=e?+e.target||0:0;
+function evFin(ss,e){const rev=ss.reduce((a,s)=>a+s.total,0),cost=ss.reduce((a,s)=>a+s.lines.reduce((b,l)=>b+(l.cost||0)*l.qty,0)+(s.gifts||[]).reduce((b,g)=>b+(g.cost||0)*g.qty,0),0),disc=ss.reduce((a,s)=>a+(+s.disc||0),0),gp=rev-cost,exp=evExp(e),net=gp-exp,tgt=e?+e.target||0:0;
  return{rev,cost,disc,gp,exp,net,tgt,margin:rev?gp/rev:0,be:rev&&gp>0?exp/(gp/rev):null,pct:tgt?rev/tgt:null}}
 
 /* ---------- 優惠計算 ----------
@@ -1588,8 +1606,16 @@ function evFin(ss,e){const rev=ss.reduce((a,s)=>a+s.total,0),cost=ss.reduce((a,s
    bxgy 買 n 送 m（同範圍內，送最便宜的）
    bundle 組合價：items 各一件合購 price 元
    擇優（best）：只套用最划算的一個；疊加（stack）：依 組合→買送→任選→打折→滿額 順序全部套用，同一件商品不重複折扣 */
-const PROMO_T=[["amt","滿額折"],["pct","打折"],["nfor","任選 N 件"],["bxgy","買 N 送 M"],["bundle","組合價"]];
-const PROMO_RANK={bundle:0,bxgy:1,nfor:2,pct:3,amt:4};
+const PROMO_T=[["amt","滿額折"],["pct","打折"],["nfor","任選 N 件"],["bxgy","買 N 送 M"],["bundle","組合價"],["gamt","滿額贈"],["gqty","滿件贈"],["gitem","指定商品贈"]];
+const PROMO_RANK={bundle:0,bxgy:1,nfor:2,pct:3,amt:4,gamt:10,gqty:11,gitem:12};
+/* 贈品活動：不折價，結帳時依條件送贈品（可連結庫存商品，送出時自動扣庫存） */
+const isGiftP=p=>p&&/^g(amt|qty|item)$/.test(p.type);
+const gpProd=p=>p.gpid?S.products.find(x=>x.id===p.gpid):null;
+const gpName=p=>(p.gn&&p.gn.trim())||(gpProd(p)||{}).name||"贈品";
+const gpImg=p=>p.gimg||(gpProd(p)||{}).img||"";
+const gpCr=p=>p.gimg?{crop:{img:p.gcrop}}:(gpProd(p)||{});
+const gpImgTag=p=>{const src=gpImg(p);return src?'<img src="'+esc(src)+'" alt="" draggable="false" style="'+cropCss(gpCr(p),"img")+'">':""};
+const gpItems=p=>(p.items||[]).map(id=>(S.products.find(x=>x.id===id)||{}).name).filter(Boolean);
 const rnd=x=>S.settings.cur==="USD"?Math.round(x*100)/100:Math.round(x);
 function rateOf(v){v=+v;return!(v>0)?1:v<10?v/10:v<100?v/100:1}
 const rateTxt=v=>{const r=rateOf(v);return String(Math.round(r*100)%10===0?Math.round(r*10):Math.round(r*100))};
@@ -1599,8 +1625,12 @@ function promoName(p){if(p.name&&p.name.trim())return p.name.trim();
   case"pct":return scopeTxt(p)+rateTxt(p.rate)+" 折"+(p.min>0?"（滿 "+fmtM(p.min)+"）":"");
   case"nfor":return scopeTxt(p).replace("全館 ","")+"任選 "+p.n+" 件 "+fmtM(p.price);
   case"bxgy":return scopeTxt(p).replace("全館 ","")+"買 "+p.n+" 送 "+p.m;
-  case"bundle":return"組合價："+(p.items||[]).map(id=>(S.products.find(x=>x.id===id)||{name:"?"}).name).join("＋")+" "+fmtM(p.price)}return"優惠"}
-function promoValid(p){switch(p.type){case"amt":return p.min>0&&p.off>0;case"pct":return rateOf(p.rate)<1;case"nfor":return p.n>=2&&p.price>0;case"bxgy":return p.n>=1&&p.m>=1;case"bundle":return(p.items||[]).length>=2&&p.price>0}return false}
+  case"bundle":return"組合價："+(p.items||[]).map(id=>(S.products.find(x=>x.id===id)||{name:"?"}).name).join("＋")+" "+fmtM(p.price);
+  case"gamt":return(p.rep?"每滿 ":"滿 ")+fmtM(p.min)+" 送 "+gpName(p)+(p.gq>1?" ×"+p.gq:"");
+  case"gqty":return scopeTxt(p).replace("全館 ","")+(p.rep?"每買 ":"買 ")+p.n+" 件送 "+gpName(p)+(p.gq>1?" ×"+p.gq:"");
+  case"gitem":{const it=gpItems(p);return"買 "+(it.length?it.slice(0,2).join("、")+(it.length>2?" 等":""):"指定商品")+(p.n>1?" "+p.n+" 件":"")+" 送 "+gpName(p)+(p.gq>1?" ×"+p.gq:"")}}return"優惠"}
+function promoValid(p){switch(p.type){case"amt":return p.min>0&&p.off>0;case"pct":return rateOf(p.rate)<1;case"nfor":return p.n>=2&&p.price>0;case"bxgy":return p.n>=1&&p.m>=1;case"bundle":return(p.items||[]).length>=2&&p.price>0;
+ case"gamt":return p.min>0&&!!(p.gn||p.gpid);case"gqty":return p.n>=1&&!!(p.gn||p.gpid);case"gitem":return(p.items||[]).length>=1&&!!(p.gn||p.gpid)}return false}
 function calcPromo(p,units,used,base){const free=i=>!used.has(i),inScope=u=>!p.scope||u.cat===p.scope,take=[];let amt=0;
  const elig=units.map((u,i)=>i).filter(i=>free(i)&&inScope(units[i]));
  if(p.type==="amt"){if(base>=p.min)amt=p.rep?Math.floor(base/p.min)*p.off:p.off}
@@ -1613,13 +1643,23 @@ function calcPromo(p,units,used,base){const free=i=>!used.has(i),inScope=u=>!p.s
 /* ls = cart lines; custom amounts count toward 滿額 but never get item discounts */
 function discountFor(ls){const st=S.settings,sub=sumL(ls),units=[];
  ls.forEach(l=>{if(l.p)for(let i=0;i<l.qty;i++)units.push({pid:l.p.id,cat:l.p.cat,price:l.price})});units.sort((a,b)=>b.price-a.price);
- const ps=(st.promos||[]).filter(p=>p.on&&promoValid(p)).sort((a,b)=>PROMO_RANK[a.type]-PROMO_RANK[b.type]);let list=[];
+ const ps=(st.promos||[]).filter(p=>p.on&&!isGiftP(p)&&promoValid(p)).sort((a,b)=>PROMO_RANK[a.type]-PROMO_RANK[b.type]);let list=[];
  if(st.promoMode==="stack"){const used=new Set();let base=sub;ps.forEach(p=>{const r=calcPromo(p,units,used,base);if(r.amt>0){list.push({id:p.id,lab:promoName(p),amt:r.amt});r.take.forEach(i=>used.add(i));base-=r.amt}})}
  else{let best=null;ps.forEach(p=>{const r=calcPromo(p,units,new Set(),sub);if(r.amt>0&&(!best||r.amt>best.amt))best={id:p.id,lab:promoName(p),amt:r.amt}});if(best)list=[best]}
  let d=list.reduce((a,x)=>a+x.amt,0);if(d>sub){d=sub}
  return{d,lab:list.map(x=>x.lab).join("、"),list}}
+/* 贈品：tot＝折後應收（滿額贈以實付金額判斷）。回傳 {gifts:[…], hint:[還差多少可獲贈]} */
+function giftsFor(ls,tot){const out=[],hint=[],units=[];ls.forEach(l=>{if(l.p)for(let i=0;i<l.qty;i++)units.push(l.p)});
+ (S.settings.promos||[]).filter(p=>p.on&&isGiftP(p)&&promoValid(p)).forEach(p=>{let times=0;const q=Math.max(1,Math.round(p.gq||1)),n=Math.max(1,Math.round(p.n||1));
+  if(p.type==="gamt"){times=tot>=p.min?(p.rep?Math.floor(tot/p.min):1):0;if(!times&&tot>0&&p.min-tot<=p.min*.5)hint.push("再買 "+fmtM(p.min-tot)+" 送 "+gpName(p))}
+  else{const c=units.filter(u=>p.type==="gqty"?(!p.scope||u.cat===p.scope):(p.items||[]).includes(u.id)).length;times=c>=n?(p.rep?Math.floor(c/n):1):0;if(!times&&c>0)hint.push("再買 "+(n-c)+" 件送 "+gpName(p))}
+  if(!times)return;let qty=times*q,short=false;const gp=gpProd(p);
+  if(gp&&gp.stock!=null){const inCart=ls.filter(l=>l.p===gp).reduce((a,l)=>a+l.qty,0),already=out.filter(g=>g.pid===gp.id).reduce((a,g)=>a+g.qty,0),left=Math.max(0,gp.stock-inCart-already);if(qty>left){qty=left;short=true}}
+  if(qty>0||short)out.push({id:p.id,lab:promoName(p),name:gpName(p),qty,pid:gp?gp.id:"",cost:gp?num(gp.cost)||0:0,short})});
+ return{gifts:out.filter(g=>g.qty>0),out:out.filter(g=>g.short&&!g.qty),hint}}
 /* DM prints the enabled promotions */
-function ruleLines(){const ps=(S.settings.promos||[]).filter(p=>p.on&&promoValid(p)).map(promoName);if(ps.length>1&&S.settings.promoMode!=="stack")ps.push("以上優惠擇一，結帳自動選最划算");return ps}
+function ruleLines(){const all=(S.settings.promos||[]).filter(p=>p.on&&promoValid(p)),dp=all.filter(p=>!isGiftP(p)),gp=all.filter(p=>isGiftP(p)&&!gpImg(p));const ls=dp.map(promoName);if(dp.length>1&&S.settings.promoMode!=="stack")ls.push("以上折扣擇一，結帳自動選最划算");return ls.concat(gp.map(promoName))}
+const giftPromos=()=>(S.settings.promos||[]).filter(p=>p.on&&isGiftP(p)&&promoValid(p));
 function drawRules(){const box=$("#rules");if(!box)return;const ps=(S.settings.promos||[]).filter(p=>p.on&&promoValid(p));
  box.innerHTML=(ps.length?'<ul style="margin:0 0 8px;padding-left:18px">'+ps.map(p=>'<li>'+esc(promoName(p))+'</li>').join("")+'</ul>':'<p class="note">目前沒有啟用的優惠。</p>')+'<button class="btn sm ghost" id="goEv">到「活動」頁設定優惠與場次</button>';
  $("#goEv").onclick=()=>go("ev")}
@@ -1646,11 +1686,11 @@ function drawEv(){const el=$("#m-ev"),st=S.settings,e=curEv(),evs=S.events||[];
  '<p class="note" style="margin:0">淨利＝營業額 − 商品成本（'+n0(f.cost)+'）− 活動費用。'+(f.be!=null?'依目前毛利率 '+Math.round(f.margin*100)+'%，營業額要達到 <b>'+fmtM(Math.ceil(f.be))+'</b> 才回本。':f.exp?'有銷售後會算出回本所需的營業額。':"")+(f.disc?' 優惠共折抵 '+fmtM(f.disc)+'。':"")+'</p>'+
  '<div class="xhd">優惠活動<em>'+(st.promos||[]).filter(p=>p.on).length+' 個啟用</em></div>'+
  '<div class="xseg" style="grid-template-columns:1fr 1fr"><button data-pm="best" class="'+(st.promoMode!=="stack"?"on":"")+'">擇優：只套用最划算的</button><button data-pm="stack" class="'+(st.promoMode==="stack"?"on":"")+'">疊加：全部套用</button></div>'+
- '<p class="note" style="margin:0">'+(st.promoMode==="stack"?"疊加時依「組合價 → 買送 → 任選 → 打折 → 滿額」順序計算，同一件商品只折一次，滿額以折後金額判斷。":"擇優時每筆結帳自動挑出折最多的一個優惠。")+'</p>'+
+ '<p class="note" style="margin:0">'+(st.promoMode==="stack"?"疊加時依「組合價 → 買送 → 任選 → 打折 → 滿額」順序計算，同一件商品只折一次，滿額以折後金額判斷。":"擇優時每筆結帳自動挑出折最多的一個優惠。")+'贈品活動（滿額贈、滿件贈、指定商品贈）不受擇優／疊加影響，符合條件就送；滿額贈以折後應收判斷。</p>'+
  (st.promos||[]).map((p,i)=>promoCard(p,i)).join("")+
  '<div class="row" style="gap:6px">'+PROMO_T.map(([k,n])=>'<button class="xpill" data-padd="'+k+'">＋ '+n+'</button>').join("")+'</div>'+
  '<div class="xhd">試算<em>用收銀台目前的購物車</em></div>'+
- (ls.length?'<div class="xnote">小計 '+fmtM(sub)+(dc.list.length?dc.list.map(x=>'<br>'+esc(x.lab)+'：−'+fmtM(x.amt)).join(""):"<br>沒有符合的優惠")+'<br><b>應收 '+fmtM(sub-dc.d)+'</b></div>':'<div class="xempty">到「收銀」放幾件商品進購物車，這裡會顯示每個優惠折多少。</div>')+
+ (ls.length?'<div class="xnote">小計 '+fmtM(sub)+(dc.list.length?dc.list.map(x=>'<br>'+esc(x.lab)+'：−'+fmtM(x.amt)).join(""):"<br>沒有符合的優惠")+giftsFor(ls,sub-dc.d).gifts.map(g=>'<br>贈品：'+esc(g.name)+' ×'+g.qty).join("")+'<br><b>應收 '+fmtM(sub-dc.d)+'</b></div>':'<div class="xempty">到「收銀」放幾件商品進購物車，這裡會顯示每個優惠折多少。</div>')+
  '</div></div>';
  bindEv()}
 function promoCard(p,i){const sel=(k,opts,v)=>'<select data-pi="'+i+'" data-pk="'+k+'" class="xsearch">'+opts.map(([a,b])=>'<option value="'+esc(a)+'"'+(String(v||"")===String(a)?" selected":"")+'>'+esc(b)+'</option>').join("")+'</select>';
@@ -1661,6 +1701,17 @@ function promoCard(p,i){const sel=(k,opts,v)=>'<select data-pi="'+i+'" data-pk="
  if(p.type==="pct")f='<div class="xtwo">'+numF("rate","折數（9＝九折）",p.rate,"9 或 85")+numF("min","門檻（選填）",p.min)+'</div>'+scope;
  if(p.type==="nfor")f='<div class="xtwo">'+numF("n","任選幾件",p.n,"3")+numF("price","合計多少",p.price)+'</div>'+scope;
  if(p.type==="bxgy")f='<div class="xtwo">'+numF("n","買幾件",p.n,"2")+numF("m","送幾件",p.m,"1")+'</div>'+scope;
+ if(isGiftP(p)){const prodSel='<label class="xfl"><span>連結庫存商品（選填，送出時自動扣庫存）</span>'+sel("gpid",[["","不連結（只記錄）"]].concat(S.products.slice().sort(byCat).map(x=>[x.id,x.name+(x.stock!=null?"（庫存 "+x.stock+"）":"")])),p.gpid)+'</label>';
+  const cond=p.type==="gamt"?numF("min","滿多少（折後金額）",p.min,"1500"):p.type==="gqty"?numF("n","買幾件",p.n,"3"):numF("n","指定商品要買幾件",p.n,"1");
+  f='<div class="xtwo">'+cond+numF("gq","每次送幾個",p.gq,"1")+'</div>'+(p.type==="gqty"?scope:"")+
+  (p.type==="gitem"?'<div class="xfl"><span>指定商品（買其中任一件即算）</span><div class="xchips" style="flex-wrap:wrap">'+S.products.slice().sort(byCat).map(x=>'<button data-pi="'+i+'" data-pb="'+esc(x.id)+'" class="'+((p.items||[]).includes(x.id)?"on":"")+'">'+esc(x.name)+'</button>').join("")+'</div></div>':"")+
+  '<label class="chk"><input type="checkbox" data-pi="'+i+'" data-pk="rep"'+(p.rep?" checked":"")+'> 可累計（'+(p.type==="gamt"?"每滿一次送一次":"每買滿一次送一次")+'）</label>'+
+  '<label class="xfl"><span>贈品名稱</span><input data-pi="'+i+'" data-pk="gn" value="'+esc(p.gn||"")+'" maxlength="30" placeholder="'+esc((gpProd(p)||{}).name||"例：限定壓克力立牌")+'"></label>'+prodSel+
+  '<div class="gpe" data-gpe="'+i+'"><div class="gpv2"'+(gpImg(p)?' title="滾輪縮放・雙擊重設"':"")+'>'+(gpImg(p)?gpImgTag(p):'<span class="plus">＋</span>')+'</div><div class="gpc">'+
+  '<label class="btn sm ghost">'+(p.gimg?"換照片":"上傳贈品照片")+'<input type="file" accept="image/*" data-pgu="'+i+'" hidden></label>'+(p.gimg?' <button class="btn sm ghost" data-pgx="'+i+'">移除照片</button>':(gpProd(p)&&gpProd(p).img?'<small class="note">未上傳時使用連結商品的照片</small>':""))+
+  (gpImg(p)?'<div class="cropc"><span>DM 大小</span><input type="range" min="8" max="40" step="1" data-pgs value="'+p.gsz+'"><output data-pgso>'+p.gsz+' mm</output></div>':"")+
+  (p.gimg?(()=>{const c=cropOf(gpCr(p),"img");return'<div class="cropc"><span>縮放</span><input type="range" min="20" max="500" step="2" data-pgz value="'+Math.round(c.z*100)+'"><output data-pgzo>'+Math.round(c.z*100)+'%</output></div><div class="cropc"><span>左右</span><input type="range" min="-50" max="150" step="1" data-pgcx value="'+Math.round(c.x)+'"></div><div class="cropc"><span>上下</span><input type="range" min="-50" max="150" step="1" data-pgcy value="'+Math.round(c.y)+'"></div>'})():"")+
+  '</div></div>'}
  if(p.type==="bundle")f=numF("price","組合價",p.price)+'<div class="xfl"><span>組合內容（各一件，至少兩樣）</span><div class="xchips" style="flex-wrap:wrap">'+S.products.slice().sort(byCat).map(x=>'<button data-pi="'+i+'" data-pb="'+esc(x.id)+'" class="'+((p.items||[]).includes(x.id)?"on":"")+'">'+esc(x.name)+'</button>').join("")+'</div></div>';
  return'<div class="pcard'+(p.on?"":" off")+'"><div class="xrow" style="align-items:center"><label class="chk" style="margin:0;flex:1"><input type="checkbox" data-pi="'+i+'" data-pk="on"'+(p.on?" checked":"")+'> <b>'+esc(promoName(p))+'</b></label><span class="xtag">'+esc((PROMO_T.find(t=>t[0]===p.type)||["",""])[1])+'</span><button class="xpill" data-pmv="'+i+'" data-d="-1"'+(i?"":" disabled")+' aria-label="往前">▲</button><button class="xpill" data-pmv="'+i+'" data-d="1"'+(i<(S.settings.promos||[]).length-1?"":" disabled")+' aria-label="往後">▼</button><button class="xpill" data-pdel="'+i+'">刪除</button></div>'+
  (promoValid(p)?"":'<p class="note" style="margin:4px 0 0">⚠ 還沒填完整，不會套用</p>')+f+
@@ -1675,12 +1726,26 @@ function bindEv(){const el=$("#m-ev"),st=S.settings,e=curEv(),re=()=>{changed();
  el.querySelectorAll("[data-cdel]").forEach(x=>x.onclick=()=>{e.costs.splice(+x.dataset.cdel,1);re()});
  $("#evCostAdd").onclick=()=>{e.costs=e.costs||[];e.costs.push({n:"",a:0});changed();drawEv();const ins=el.querySelectorAll('[data-ck="n"]');if(ins.length)ins[ins.length-1].focus()};
  el.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{st.promoMode=b.dataset.pm;dmDirty=true;re()});
- el.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{const t=b.dataset.padd,d={amt:{min:1000,off:100},pct:{rate:9},nfor:{n:3,price:0},bxgy:{n:2,m:1},bundle:{items:[],price:0}}[t];
+ el.querySelectorAll("[data-padd]").forEach(b=>b.onclick=()=>{const t=b.dataset.padd,d={amt:{min:1000,off:100},pct:{rate:9},nfor:{n:3,price:0},bxgy:{n:2,m:1},bundle:{items:[],price:0},gamt:{min:1500,gq:1,gn:"",gsz:16},gqty:{n:3,gq:1,gn:"",gsz:16},gitem:{n:1,items:[],gq:1,gn:"",gsz:16}}[t];
   st.promos=st.promos||[];st.promos.push(Object.assign({id:uid("pr"),type:t,on:true,name:"",scope:"",rep:false,min:0},d));dmDirty=true;re()});
  el.querySelectorAll("[data-pmv]").forEach(b=>b.onclick=()=>{const i=+b.dataset.pmv,j=i+(+b.dataset.d),a=st.promos;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];dmDirty=true;re()});
  el.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{const p=st.promos[+b.dataset.pdel];if(!confirm("刪除「"+promoName(p)+"」？"))return;st.promos.splice(+b.dataset.pdel,1);dmDirty=true;re()});
  el.querySelectorAll("[data-pk]").forEach(x=>x.onchange=()=>{const p=st.promos[+x.dataset.pi],k=x.dataset.pk;
-  p[k]=x.type==="checkbox"?x.checked:(k==="name"||k==="scope")?x.value.trim():Math.max(0,parseFloat(x.value)||0);dmDirty=true;re()});
+  p[k]=x.type==="checkbox"?x.checked:(k==="name"||k==="scope"||k==="gn"||k==="gpid")?x.value.trim():Math.max(0,parseFloat(x.value)||0);if(k==="gq")p.gq=Math.max(1,Math.round(p.gq||1));dmDirty=true;re()});
+ const clampG=(v,a,b)=>Math.min(b,Math.max(a,v));
+ el.querySelectorAll("[data-pgu]").forEach(x=>x.onchange=async e=>{const f=e.target.files[0];if(!f)return;const p=st.promos[+x.dataset.pgu];try{p.gimg=await readImg(f,500)}catch(_){alert("無法讀取這張圖片。");return}delete p.gcrop;dmDirty=true;re()});
+ el.querySelectorAll("[data-pgx]").forEach(b=>b.onclick=()=>{const p=st.promos[+b.dataset.pgx];p.gimg="";delete p.gcrop;dmDirty=true;re()});
+ el.querySelectorAll("[data-gpe]").forEach(box=>{const p=st.promos[+box.dataset.gpe],im=box.querySelector(".gpv2 img"),pv=box.querySelector(".gpv2");
+  const sz=box.querySelector("[data-pgs]");if(sz){sz.oninput=()=>{p.gsz=+sz.value;box.querySelector("[data-pgso]").textContent=p.gsz+" mm"};sz.onchange=()=>{dmDirty=true;changed()}}
+  if(!p.gimg||!im)return;
+  const set=(patch,save)=>{const c=Object.assign(cropOf(gpCr(p),"img"),patch);c.x=clampG(c.x,-50,150);c.y=clampG(c.y,-50,150);c.z=clampG(c.z,.2,5);
+   if(c.x===50&&c.y===50&&c.z===1)delete p.gcrop;else p.gcrop={x:+c.x.toFixed(1),y:+c.y.toFixed(1),z:+c.z.toFixed(3)};
+   im.style.cssText=cropCss(gpCr(p),"img");box.querySelector("[data-pgz]").value=Math.round(c.z*100);box.querySelector("[data-pgzo]").textContent=Math.round(c.z*100)+"%";box.querySelector("[data-pgcx]").value=Math.round(c.x);box.querySelector("[data-pgcy]").value=Math.round(c.y);if(save){dmDirty=true;changed()}};
+  box.querySelector("[data-pgz]").oninput=e=>set({z:e.target.value/100},true);
+  box.querySelector("[data-pgcx]").oninput=e=>set({x:+e.target.value},true);
+  box.querySelector("[data-pgcy]").oninput=e=>set({y:+e.target.value},true);
+  pv.addEventListener("wheel",e=>{e.preventDefault();set({z:cropOf(gpCr(p),"img").z*(e.deltaY<0?1.05:1/1.05)},true)},{passive:false});
+  pv.addEventListener("dblclick",()=>set({x:50,y:50,z:1},true))});
  el.querySelectorAll("[data-pb]").forEach(b=>b.onclick=()=>{const p=st.promos[+b.dataset.pi],id=b.dataset.pb;p.items=p.items||[];const k=p.items.indexOf(id);if(k<0)p.items.push(id);else p.items.splice(k,1);dmDirty=true;re()})}
 
 /* ---------- 報表 ---------- */
@@ -1702,6 +1767,7 @@ function drawRep(){const el=$("#m-rep"),keys=repKeys(),ss=repSales(),ev=evOfKey(
  '<div class="xstats"><div><b>'+n0(gp)+'</b><small>毛利</small></div><div><b>'+(rev?Math.round(gp/rev*100):0)+'%</b><small>毛利率</small></div><div><b>'+units+'</b><small>售出件數</small></div></div>'+
  (ev?'<div class="xhd">活動損益<em>'+esc(ev.ev||"")+'</em></div><div class="xstats"><div><b>'+n0(f.exp)+'</b><small>活動費用</small></div><div class="k"><b>'+(f.net<0?"−":"")+n0(Math.abs(f.net))+'</b><small>淨利</small></div><div><b>'+(rev?Math.round(f.net/rev*100):0)+'%</b><small>淨利率</small></div></div>'+
   '<p class="note" style="margin:0">攤位費 '+n0(+ev.fee||0)+(ev.costs||[]).filter(c=>+c.a).map(c=>'、'+esc(c.n||"其他")+' '+n0(c.a)).join("")+'。'+(f.tgt?'目標 '+n0(f.tgt)+'，達成 <b>'+Math.round(f.pct*100)+'%</b>。':"")+(f.be!=null?'回本營業額 '+n0(Math.ceil(f.be))+(rev>=f.be?'（已回本）':'，還差 '+n0(Math.ceil(f.be-rev))):"")+'</p>':"")+
+ (()=>{const gg={};ss.forEach(s=>(s.gifts||[]).forEach(g=>{const o=gg[g.name]||(gg[g.name]={n:0,q:0});o.n++;o.q+=g.qty}));return Object.keys(gg).length?'<div class="xhd">贈品送出<em>'+Object.values(gg).reduce((a,v)=>a+v.q,0)+' 份</em></div><div class="pays2">'+Object.entries(gg).map(([k,v])=>'<div>'+esc(k)+'<b>'+v.n+' 筆 · ×'+v.q+'</b></div>').join("")+'</div>':""})()+
  (Object.keys(pr).length?'<div class="xhd">優惠使用<em>共折 '+n0(f.disc)+'</em></div><div class="pays2">'+Object.entries(pr).map(([k,v])=>'<div>'+esc(k)+'<b>'+v.n+' 次 · −'+n0(v.a)+'</b></div>').join("")+'</div>':"")+
  (ss.length?'<div class="xhd">每小時營業額</div><div class="bars">'+hours.map(h=>{const v=hrs[h]||0;return'<div><i class="'+(v===hmax?"h":"")+'" style="height:'+Math.round(v/hmax*92)+'%"></i></div>'}).join("")+'</div><div class="axis">'+hours.map(h=>'<span>'+h+'</span>').join("")+'</div>'+
  '<div class="xhd">熱賣排行</div><ul class="rk">'+top.map(([n,v])=>'<li><span>'+esc(n)+'</span><span class="b"><i style="width:'+Math.round(v/tmax*100)+'%"></i></span><b>'+n0(v)+'</b></li>').join("")+'</ul>'+
@@ -1709,16 +1775,20 @@ function drawRep(){const el=$("#m-rep"),keys=repKeys(),ss=repSales(),ev=evOfKey(
  '<p class="note" style="margin:0">毛利＝實收 − 商品成本（取結帳當下的成本）；淨利再扣掉該場次的攤位費與其他費用。已撤銷的交易不計入。</p>'+
  saleLog(S.sales.filter(s=>repMatch(s,REP.k)).slice(0,60),"交易紀錄")+'</div></div>';
  el.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{REP.k=b.dataset.rk;drawRep()});
- $("#csvS").onclick=()=>{const rows=[["單號","時間","活動","日期","攤位","商品","編號","數量","單價","小計","成本","付款","套用優惠","整筆折扣","整筆實收","狀態"]];
-  S.sales.filter(s=>repMatch(s,REP.k)).slice().reverse().forEach(s=>s.lines.forEach((l,i)=>rows.push([pad3(s.no),new Date(s.t).toLocaleString("zh-TW"),s.ev,s.date,s.booth||"",l.name,l.sku,l.qty,l.price,l.price*l.qty,l.cost,s.pay,i?"":(s.discs||[]).map(x=>x.lab).join("、"),i?"":s.disc,i?"":s.total,s.void?"已撤銷":""])));
+ $("#csvS").onclick=()=>{const rows=[["單號","時間","活動","日期","攤位","商品","編號","數量","單價","小計","成本","付款","套用優惠","整筆折扣","整筆實收","狀態","贈品"]];
+  S.sales.filter(s=>repMatch(s,REP.k)).slice().reverse().forEach(s=>s.lines.forEach((l,i)=>rows.push([pad3(s.no),new Date(s.t).toLocaleString("zh-TW"),s.ev,s.date,s.booth||"",l.name,l.sku,l.qty,l.price,l.price*l.qty,l.cost,s.pay,i?"":(s.discs||[]).map(x=>x.lab).join("、"),i?"":s.disc,i?"":s.total,s.void?"已撤銷":"",i?"":(s.gifts||[]).map(g=>g.name+"×"+g.qty).join("、")])));
   download("銷售紀錄-"+dstr(Date.now())+".csv","﻿"+rows.map(r=>r.map(csvCell).join(",")).join("\r\n"),"text/csv")};
  bindLog(el)}
 
 /* =====================================================================
    DM 活動型版面：主視覺圖＋大字優惠卡＋主打商品（原價劃線、活動價）
    ===================================================================== */
-const PT_TAG={amt:"滿額",pct:"折扣",nfor:"任選",bxgy:"買送",bundle:"組合"};
-function promoCardDM(p){const t=PT_TAG[p.type]||"優惠";
+const PT_TAG={amt:"滿額",pct:"折扣",nfor:"任選",bxgy:"買送",bundle:"組合",gamt:"滿額贈",gqty:"滿件贈",gitem:"加贈"};
+function giftCardDM(p){const n=(+p.min).toLocaleString("en-US"),nm=esc(gpName(p))+(p.gq>1?" ×"+p.gq:""),it=gpItems(p);
+ const big=p.type==="gamt"?(p.rep?"每滿 ":"滿 ")+esc(CS())+n+"<br>送 "+nm:p.type==="gqty"?(p.rep?"每買 ":"買 ")+p.n+" 件<br>送 "+nm:"買 "+esc(it.slice(0,2).join("、")+(it.length>2?" 等":""))+(p.n>1?" "+p.n+" 件":"")+"<br>送 "+nm;
+ const sub=p.name&&p.name.trim()?p.name:(p.type==="gqty"?scopeTxt(p).trim()+" · ":"")+(gpProd(p)&&gpProd(p).stock!=null?"數量有限，送完為止":"結帳時現場領取");
+ const im=gpImg(p);return'<div class="pk2 gft'+(im&&p.gsz>=22?" wide":"")+'" style="--gpz:'+p.gsz+'mm"><i>'+(PT_TAG[p.type])+'</i><div class="bd">'+(im?'<span class="gph">'+gpImgTag(p)+'</span>':"")+'<div><b>'+big+'</b><small>'+esc(sub)+'</small></div></div></div>'}
+function promoCardDM(p){const t=PT_TAG[p.type]||"優惠";if(isGiftP(p))return giftCardDM(p);
  if(p.type==="bundle"){const ps=(p.items||[]).map(id=>S.products.find(x=>x.id===id)).filter(Boolean),orig=ps.reduce((a,x)=>a+(num(PR(x))||0),0);
   return'<div class="pk2 wide"><i>'+t+'</i><div class="bd"><div class="ths">'+ps.map(x=>pth(x,"tb")).join('<em>＋</em>')+'</div><div><b>'+esc(p.name||ps.map(x=>x.name).join("＋"))+'</b><div class="pr">'+(orig>p.price?'<s>'+esc(CS())+orig.toLocaleString("en-US")+'</s>':"")+'<span class="now"><small>'+esc(CS())+'</small>'+(+p.price).toLocaleString("en-US")+'</span></div></div></div></div>'}
  const big={amt:()=>(p.rep?"每滿":"滿")+" "+(+p.min).toLocaleString("en-US")+"<br>折 "+(+p.off).toLocaleString("en-US"),pct:()=>rateTxt(p.rate)+" 折",nfor:()=>"任選 "+p.n+" 件<br>"+esc(CS())+(+p.price).toLocaleString("en-US"),bxgy:()=>"買 "+p.n+" 送 "+p.m}[p.type];
@@ -1727,7 +1797,7 @@ function promoCardDM(p){const t=PT_TAG[p.type]||"優惠";
 function buildPromo(host){const st=S.settings,fe=featured(),ps=(st.promos||[]).filter(p=>p.on&&promoValid(p)),pg=document.createElement("div");pg.className="page promo";
  const hero=st.heroImg?'<div class="phimg"><img src="'+esc(st.heroImg)+'" alt=""></div>':"";
  pg.innerHTML=head("EVENT")+'<div class="dbd">'+hero+heroHTML()+
- (ps.length?'<div class="st"><b>活動優惠</b><small>Special offer</small><em>'+(ps.length>1&&st.promoMode!=="stack"?"擇一 · 自動選最划算":ps.length+" 項")+'</em></div><div class="pks">'+ps.slice(0,6).map(promoCardDM).join("")+giftCard()+'</div>':giftList().length?'<div class="st"><b>贈品</b><small>Gift</small></div><div class="pks">'+giftCard()+'</div>':'<div class="empty">到「活動」頁新增優惠，這裡會自動排出優惠卡</div>')+
+ (ps.length?'<div class="st"><b>活動優惠</b><small>Special offer</small><em>'+(ps.filter(p=>!isGiftP(p)).length>1&&st.promoMode!=="stack"?"折扣擇一 · 贈品另計":ps.length+" 項")+'</em></div><div class="pks">'+ps.slice(0,6).map(promoCardDM).join("")+giftCard()+'</div>':giftList().length?'<div class="st"><b>贈品</b><small>Gift</small></div><div class="pks">'+giftCard()+'</div>':'<div class="empty">到「活動」頁新增優惠，這裡會自動排出優惠卡</div>')+
  (fe.length?'<div class="st"><b>活動主打</b><small>Featured</small></div><div class="feat n'+Math.min(3,fe.length)+'">'+fe.slice(0,3).map(featCard).join("")+'</div>':"")+
  '<div style="flex:1"></div>'+infoHTML()+'</div>'+foot(0,0);host.appendChild(pg);
  /* keep it on one A5 page: smaller banner, then 1–2 featured, then fewer offer cards */
@@ -1873,7 +1943,7 @@ function dayStart(){const d=new Date();d.setHours(0,0,0,0);return+d}
 const todaySales=()=>S.sales.filter(s=>!s.void&&s.t>=dayStart());
 function addCart(p,d){if(d>0&&p.stock!=null&&(POS.cart[p.id]||0)+d>p.stock){toast("「"+p.name+"」只剩 "+Math.max(0,p.stock)+" 件");return}
  const q=Math.max(0,(POS.cart[p.id]||0)+d);if(q)POS.cart[p.id]=q;else delete POS.cart[p.id];drawPos()}
-function drawPos(){const st=S.settings,el=$("#m-pos"),ls=cartLines(),sub=sumL(ls),dc=discountFor(ls),tot=sub-dc.d,cnt=ls.reduce((a,l)=>a+l.qty,0),today=todaySales().reduce((a,s)=>a+s.total,0);
+function drawPos(){const st=S.settings,el=$("#m-pos"),ls=cartLines(),sub=sumL(ls),dc=discountFor(ls),tot=sub-dc.d,gf=giftsFor(ls,tot),cnt=ls.reduce((a,l)=>a+l.qty,0),today=todaySales().reduce((a,s)=>a+s.total,0);
  if(!POS.pay||!st.pays.includes(POS.pay))POS.pay=st.pays[0]||"現金";
  const head='<div class="posh"><span class="lg"></span><div class="ev"><b>'+esc(st.event||"尚未設定活動")+(st.booth?' · 攤位 '+esc(st.booth):"")+'</b><small>'+esc(st.date||"到「活動」頁設定場次")+'</small><small class="upd" data-upd>'+esc(badgeText())+'</small></div><div class="tot"><small>今日營收</small><b>'+fmtM(today)+'</b></div>'+syncBtnHTML()+'</div>';
  let body="",foot="";
@@ -1884,7 +1954,8 @@ function drawPos(){const st=S.settings,el=$("#m-pos"),ls=cartLines(),sub=sumL(ls
    return'<button class="tile'+(n?" sel":"")+(out?" out":"")+'" data-tp="'+esc(p.id)+'"'+(out?' aria-disabled="true"':"")+'>'+(n?'<span class="n">×'+n+'</span>':"")+'<span class="im">'+(p.img?'<img src="'+esc(p.img)+'" alt="">':ico(catById(p.cat).icon))+'</span><span class="tx"><b>'+esc(p.name)+'</b><span>'+(pr==null?"洽詢":fmtM(pr))+'</span>'+(pr!=null&&r!=null&&r>pr?'<s>'+fmtM(r)+'</s>':"")+'</span>'+(p.stock!=null&&!out?'<span class="st'+(isLow(p)?" low":"")+'">'+(isLow(p)?"剩":"")+p.stock+'</span>':"")+'</button>'}).join("")+
   '<button class="tile cus" id="cus"><i>＋</i><b style="font-size:.78rem">自訂金額</b></button></div>'+
   '<p class="note" style="margin:0">點一下 +1，長按 −1。價格用「活動價」，沒填就用定價；幣別跟 DM 相同（'+esc(st.cur)+'）。</p>';
-  foot='<div class="cart"><div class="row"><span class="cnt">'+cnt+' 件 · '+ls.length+' 品項</span>'+(dc.d?'<span class="xpill">'+esc(dc.lab)+' −'+fmtM(dc.d).replace(CS(),"")+'</span>':"")+(cnt?'<button class="xpill" id="clr">清空</button>':"")+'</div>'+
+  foot='<div class="cart"><div class="row"><span class="cnt">'+cnt+' 件 · '+ls.length+' 品項</span>'+(dc.d?'<span class="xpill">'+esc(dc.lab)+' −'+fmtM(dc.d).replace(CS(),"")+'</span>':"")+gf.gifts.map(g=>'<span class="xpill gpill">贈 '+esc(g.name)+(g.qty>1?" ×"+g.qty:"")+'</span>').join("")+(cnt?'<button class="xpill" id="clr">清空</button>':"")+'</div>'+
+  (gf.hint.length&&cnt?'<div class="ghint">'+gf.hint.map(esc).join("・")+'</div>':"")+
   '<div class="row"><span class="sum2">'+fmtM(tot)+'</span><button class="xbtn" id="toPay"'+(cnt?"":" disabled")+'>結帳 ›</button></div></div>'}
  else if(POS.view==="pay"){
   const cash=POS.pay==="現金",recv=cash?(+POS.recv||0):tot,chg=recv-tot;
@@ -1892,6 +1963,9 @@ function drawPos(){const st=S.settings,el=$("#m-pos"),ls=cartLines(),sub=sumL(ls
   body='<div class="row" style="gap:8px"><button class="xpill" id="back">‹ 繼續選商品</button></div>'+
   '<ul class="lines">'+ls.map(l=>'<li><div>'+esc(l.name)+'<small>'+fmtM(l.price)+(l.p&&l.p.dmPrice?" · 活動價":"")+'</small></div>'+(l.p?'<div class="q"><button data-lq="'+esc(l.p.id)+'" data-d="-1">−</button><b>'+l.qty+'</b><button data-lq="'+esc(l.p.id)+'" data-d="1">＋</button></div>':'<button class="xpill" data-cx="'+l.ci+'">移除</button>')+'<b>'+fmtM(l.price*l.qty).replace(CS(),"")+'</b></li>').join("")+'</ul>'+
   dc.list.map(x=>'<div class="disc"><span>優惠：'+esc(x.lab)+'</span><b>−'+fmtM(x.amt).replace(CS(),"")+'</b></div>').join("")+
+  gf.gifts.map(g=>'<div class="disc gift"><span>贈品：'+esc(g.name)+(g.short?"（庫存只剩這些）":"")+'<small>'+esc(g.lab)+'</small></span><b>×'+g.qty+'</b></div>').join("")+
+  gf.out.map(g=>'<div class="disc gift out"><span>贈品已送完：'+esc(g.name)+'</span><b>×0</b></div>').join("")+
+  (gf.hint.length?'<div class="ghint">'+gf.hint.map(esc).join("・")+'</div>':"")+
   '<div class="due"><small>應收 TOTAL</small><b>'+fmtM(tot)+'</b></div>'+
   '<div class="payg">'+st.pays.map(p=>'<button data-pay="'+esc(p)+'" class="'+(POS.pay===p?"on":"")+'">'+esc(p)+'</button>').join("")+'</div>'+
   (cash?'<div class="cash">'+quick.map(v=>'<button data-qv="'+v+'">'+(v===tot?"剛好":fmtM(v).replace(CS(),"$"))+'</button>').join("")+'</div>'+
@@ -1899,7 +1973,7 @@ function drawPos(){const st=S.settings,el=$("#m-pos"),ls=cartLines(),sub=sumL(ls
    '<div class="keys">'+["1","2","3","4","5","6","7","8","9","00","0","⌫"].map(k=>'<button data-key="'+k+'" class="'+(k==="00"||k==="⌫"?"k":"")+'">'+k+'</button>').join("")+'</div>':'<p class="xnote">'+esc(POS.pay)+'：確認收到 '+fmtM(tot)+' 後按完成。</p>');
   foot='<div class="cart"><button class="xbtn" id="finish"'+(cash&&POS.recv&&chg<0?" disabled":"")+'>完成結帳</button></div>'}
  else{const s=POS.last,low=S.products.filter(p=>s&&s.lines.some(l=>l.pid===p.id)&&(isLow(p)||isOut(p)));
-  body=(s?'<div class="done"><div class="ck"><svg viewBox="0 0 24 24" class="si" style="stroke-width:3"><path d="M4 12l5 5L20 6"/></svg></div><h3>結帳完成 #'+pad3(s.no)+'</h3>'+(s.pay==="現金"&&s.chg>0?'<div class="big2">找零 '+fmtM(s.chg)+'</div>':'<div class="big2">'+fmtM(s.total)+'</div>')+'<p>'+esc(s.pay)+' · '+s.lines.reduce((a,l)=>a+l.qty,0)+' 件'+(s.lines.some(l=>l.pid)?" · 已扣庫存":"")+'</p></div>':"")+
+  body=(s?'<div class="done"><div class="ck"><svg viewBox="0 0 24 24" class="si" style="stroke-width:3"><path d="M4 12l5 5L20 6"/></svg></div><h3>結帳完成 #'+pad3(s.no)+'</h3>'+(s.pay==="現金"&&s.chg>0?'<div class="big2">找零 '+fmtM(s.chg)+'</div>':'<div class="big2">'+fmtM(s.total)+'</div>')+'<p>'+esc(s.pay)+' · '+s.lines.reduce((a,l)=>a+l.qty,0)+' 件'+(s.lines.some(l=>l.pid)?" · 已扣庫存":"")+'</p>'+((s.gifts||[]).length?'<div class="gdone"><b>記得給贈品</b>'+s.gifts.map(g=>'<span>'+esc(g.name)+' ×'+g.qty+'</span>').join("")+'</div>':"")+'</div>':"")+
   '<div class="xrow"><button class="xbtn ghost" id="undo" style="flex:1">撤銷這筆</button><button class="xbtn" id="next" style="flex:2">下一位客人</button></div>'+
   (low.length?'<div class="xnote">⚠ '+low.map(p=>esc(p.name)+(isOut(p)?" 已完售":" 剩 "+p.stock+" 件")).join("・")+'</div>':"")+
   '<div class="strip"></div>'+saleLog(todaySales().concat(S.sales.filter(x=>x.void&&x.t>=dayStart())).sort((a,b)=>b.t-a.t).slice(0,12),"今日紀錄")}
@@ -1921,21 +1995,23 @@ function bindPos(tot,sub,dc){const el=$("#m-pos");
  el.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>{POS.pay=b.dataset.pay;POS.recv="";drawPos()});
  el.querySelectorAll("[data-qv]").forEach(b=>b.onclick=()=>{POS.recv=b.dataset.qv;drawPos()});
  el.querySelectorAll("[data-key]").forEach(b=>b.onclick=()=>{const k=b.dataset.key;POS.recv=k==="⌫"?POS.recv.slice(0,-1):(POS.recv+k).replace(/^0+(?=\d)/,"").slice(0,9);drawPos()});
- if($("#finish"))$("#finish").onclick=()=>finishSale(tot,sub,dc);
+ if($("#finish"))$("#finish").onclick=()=>finishSale(tot,sub,dc,giftsFor(cartLines(),tot));
  if($("#next"))$("#next").onclick=()=>{POS.view="grid";drawPos()};
  if($("#undo"))$("#undo").onclick=()=>{if(POS.last&&voidSale(POS.last)){POS.view="grid";drawPos()}};
  bindLog(el)}
-function finishSale(tot,sub,dc){const ls=cartLines();if(!ls.length)return;const st=S.settings,cash=POS.pay==="現金",recv=cash?(POS.recv===""?tot:+POS.recv):tot;
+function finishSale(tot,sub,dc,gf){gf=gf||{gifts:[]};const ls=cartLines();if(!ls.length)return;const st=S.settings,cash=POS.pay==="現金",recv=cash?(POS.recv===""?tot:+POS.recv):tot;
  if(recv<tot){alert("實收金額不足。");return}
  st.posNo=(st.posNo||0)+1;
  const s={id:uid("s"),no:st.posNo,t:Date.now(),ev:st.event||"",date:st.date||"",booth:st.booth||"",cur:st.cur,
   lines:ls.map(l=>({pid:l.p?l.p.id:"",name:l.name,sku:l.p?l.p.sku||"":"",qty:l.qty,price:l.price,cost:l.p?num(l.p.cost)||0:0})),
-  sub,disc:dc.d,discs:dc.list,evId:curEv().id,total:tot,pay:POS.pay,recv,chg:recv-tot,void:false};
+  sub,disc:dc.d,discs:dc.list,gifts:gf.gifts.map(g=>({id:g.id,lab:g.lab,name:g.name,qty:g.qty,pid:g.pid,cost:g.cost})),evId:curEv().id,total:tot,pay:POS.pay,recv,chg:recv-tot,void:false};
  ls.forEach(l=>{if(l.p)stockMove(l.p,"sale",-l.qty,{sale:s.id,note:"#"+pad3(s.no)})});
+ s.gifts.forEach(g=>{const p=g.pid&&S.products.find(x=>x.id===g.pid);if(p&&p.stock!=null)stockMove(p,"gift",-g.qty,{sale:s.id,note:"#"+pad3(s.no)+" 贈品"})});
  S.sales.unshift(s);POS.last=s;POS.cart={};POS.custom=[];POS.recv="";POS.view="done";changed();drawPos()}
 function voidSale(s){if(!s||s.void)return false;if(!confirm("撤銷 #"+pad3(s.no)+"（"+fmtM(s.total)+"）？庫存會加回去。"))return false;
- s.void=true;s.lines.forEach(l=>{const p=S.products.find(x=>x.id===l.pid);if(p)stockMove(p,"void",l.qty,{sale:s.id,note:"撤銷 #"+pad3(s.no)})});changed();return true}
-function saleLog(list,title){return'<div class="xhd">'+esc(title)+'<em>'+list.filter(s=>!s.void).length+' 筆</em></div>'+(list.length?'<ul class="xlog">'+list.map(s=>'<li class="'+(s.void?"void":"")+'"><i class="'+(s===list[0]&&!s.void?"k":"")+'">#'+pad3(s.no)+'</i><div>'+esc(s.lines.map(l=>l.name+(l.qty>1?" ×"+l.qty:"")).join("、"))+'<small>'+(dstr(s.t)===dstr(Date.now())?"":dstr(s.t)+" ")+tm(s.t)+' · '+esc(s.pay)+(s.disc?" · 折 "+s.disc:"")+(s.void?" · 已撤銷":"")+'</small></div><b>'+(+s.total).toLocaleString("en-US")+'</b>'+(s.void?"<span></span>":'<button class="x" data-void="'+esc(s.id)+'">撤銷</button>')+'</li>').join("")+'</ul>':'<div class="xempty">還沒有交易</div>')}
+ s.void=true;s.lines.forEach(l=>{const p=S.products.find(x=>x.id===l.pid);if(p)stockMove(p,"void",l.qty,{sale:s.id,note:"撤銷 #"+pad3(s.no)})});
+ (s.gifts||[]).forEach(g=>{const p=g.pid&&S.products.find(x=>x.id===g.pid);if(p&&p.stock!=null)stockMove(p,"void",g.qty,{sale:s.id,note:"撤銷 #"+pad3(s.no)+" 贈品"})});changed();return true}
+function saleLog(list,title){return'<div class="xhd">'+esc(title)+'<em>'+list.filter(s=>!s.void).length+' 筆</em></div>'+(list.length?'<ul class="xlog">'+list.map(s=>'<li class="'+(s.void?"void":"")+'"><i class="'+(s===list[0]&&!s.void?"k":"")+'">#'+pad3(s.no)+'</i><div>'+esc(s.lines.map(l=>l.name+(l.qty>1?" ×"+l.qty:"")).join("、"))+'<small>'+(dstr(s.t)===dstr(Date.now())?"":dstr(s.t)+" ")+tm(s.t)+' · '+esc(s.pay)+(s.disc?" · 折 "+s.disc:"")+((s.gifts||[]).length?" · 贈 "+s.gifts.map(g=>g.name+(g.qty>1?"×"+g.qty:"")).join("、"):"")+(s.void?" · 已撤銷":"")+'</small></div><b>'+(+s.total).toLocaleString("en-US")+'</b>'+(s.void?"<span></span>":'<button class="x" data-void="'+esc(s.id)+'">撤銷</button>')+'</li>').join("")+'</ul>':'<div class="xempty">還沒有交易</div>')}
 function bindLog(el){el.querySelectorAll("[data-void]").forEach(b=>b.onclick=()=>{if(voidSale(S.sales.find(s=>s.id===b.dataset.void)))redraw()})}
 let toastT=null;function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el.id="toast";el.style.cssText="position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:9px 14px;font-size:.85rem;z-index:60;max-width:90vw";document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,1800)}
 
