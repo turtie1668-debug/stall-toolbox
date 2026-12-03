@@ -1323,7 +1323,7 @@ function tabEvent(){const st=S.settings;
   document.querySelectorAll("#links [data-x]").forEach(x=>x.onclick=()=>{st.links.splice(+x.dataset.x,1);drawLinks();changed(true)});
   $("#addL").hidden=st.links.length>=3};
  drawRules();drawLinks();drawGifts();$("#addL").onclick=()=>{st.links.push({label:"",url:""});drawLinks()};
- $("#sLogo").onchange=async e=>{const f=e.target.files[0];if(!f)return;st.logo=await readImg(f,400);changed(true);tabEvent()};
+ $("#sLogo").onchange=async e=>{const f=e.target.files[0];if(!f)return;st.logo=await readImg(f,1000,true);changed(true);tabEvent()};
  if($("#sLogoX"))$("#sLogoX").onclick=()=>{st.logo="";changed(true);tabEvent()};
 }
 
@@ -1438,7 +1438,7 @@ function cardHTML(p){const c=S.settings.card,v=vendorOf(p),n=num(PR(p)),nm=c.nam
   '<div class="b">'+(()=>{const rm=/^(\d{4})-(\d{2})$/.exec(p.rel||""),rel=rm?rm[1]+"年"+(+rm[2])+"月"+(p.relT||"予約"):"";
    const kan=c.bmode==="status"?true:c.bmode==="price"?false:!!p.kan;
    const pr=kan?'<div class="pr"><b class="kan">監修中</b></div>':'<div class="pr"><span>'+esc(c.prefix||CS())+'</span>'+(n==null?'<b class="ask">洽詢</b>':'<b>'+n.toLocaleString("en-US")+'</b>')+'</div>';
-   return rel||kan?'<div class="prw'+(rel?" r":"")+'">'+(rel?'<small class="rel">'+esc(rel)+'</small>':"")+pr+'</div>':pr})()+'<div class="vd'+(v.sep?" sep":"")+'">'+vendorMark(v)+'</div></div></div>'}
+   return rel||kan?'<div class="prw'+(rel?" r":"")+'">'+(rel?'<small class="rel">'+esc(rel)+'</small>':"")+pr+'</div>':pr})()+'<div class="vd'+(v.sep?" sep":"")+'">'+(v.fox&&!v.logo&&c.vdlg!=="upload"?vendorMark(v).replace(/<img class="mk2"[^>]*>/,'<span class="lg"></span>'):vendorMark(v))+'</div></div></div>'}
 const PAPERS={A4:[210,297],A3:[297,420],B5:[182,257],Letter:[215.9,279.4]};
 function cardItems(){const c=S.settings.card;
  const base=c.scope==="all"?S.products.slice().sort((a,b)=>catOrder(a.cat)-catOrder(b.cat)||((a.order||0)-(b.order||0))):c.scope==="pick"?S.products.filter(p=>p.card):chosen();
@@ -1483,7 +1483,8 @@ function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  '<div class="row" style="margin:-2px 0 12px"><button class="btn sm ghost" id="fsReset">字級全部改回自動</button></div>'+
  '<div class="hd">右下角品牌標記</div><div class="cropc"><span>大小</span><input type="range" min="40" max="160" step="5" id="cVdz" value="'+(+c.vdz||100)+'"><output id="cVdzO">'+(+c.vdz||100)+'%</output></div>'+
  '<div class="chips" id="cVdm" style="margin:6px 0 4px">'+[["both","Logo＋文字"],["logo","只放 Logo"],["text","只放文字"]].map(([k,n])=>'<label><input type="radio" name="vdm" value="'+k+'"'+((c.vdm||"both")===k?" checked":"")+'>'+n+'</label>').join("")+'</div>'+
- '<p class="note" style="margin-top:0">文字會依卡片尺寸自動縮到放得下；想更大或更小可以拉「大小」。</p>'+
+ '<div class="chips" id="cVdl" style="margin:6px 0 4px">'+[["auto","內建狐狸 Logo（列印清晰）"],["upload","使用上傳的 Logo"]].map(([k,n])=>'<label><input type="radio" name="vdl" value="'+k+'"'+((c.vdlg||"auto")===k?" checked":"")+'>'+n+'</label>').join("")+'</div>'+
+ '<p class="note" style="margin-top:0">文字會依卡片尺寸自動縮到放得下；想更大或更小可以拉「大小」。上傳的 Logo 若解析度不夠，印出來會有雜點，建議用內建狐狸 Logo。</p>'+
  '<div class="note lnote" style="margin-bottom:8px">分類簡稱：小卡左上角顯示「簡稱 . 子分類」，例如「武器 . 槍」。單一商品可在「商品」編輯裡另外改標籤。</div>'+
  S.cats.map(x=>'<label class="f"><span>'+esc(x.name)+' → 簡稱</span><input type="text" data-cs="'+esc(x.id)+'" value="'+esc(x.short||"")+'" placeholder="'+esc(x.name)+'"></label>').join("")+
  '<div class="hd">幣別</div><div class="two"><label class="f"><span>價格幣別（DM 同步）</span><select id="cCur">'+CURS.map(([k,n])=>'<option value="'+k+'"'+(st.cur===k?" selected":"")+'>'+n+'</option>').join("")+'</select></label><label class="f"><span>小卡價格前綴（空白＝用幣別符號）</span><input type="text" id="cPre" value="'+esc(c.prefix)+'" placeholder="'+esc(CS())+'"></label></div>'+
@@ -1522,6 +1523,7 @@ function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  $("#fsReset").onclick=()=>{c.fs={lbl:"",nm:"",pr:""};re(true)};
  $("#cVdz").oninput=e=>{c.vdz=+e.target.value;$("#cVdzO").textContent=c.vdz+"%";re()};
  document.querySelectorAll("#cVdm input").forEach(r=>r.onchange=()=>{c.vdm=r.value;re()});
+ document.querySelectorAll("#cVdl input").forEach(r=>r.onchange=()=>{c.vdlg=r.value;re()});
  document.querySelectorAll("[data-cs]").forEach(x=>x.oninput=e=>{catById(x.dataset.cs).short=e.target.value;re()});
  const drawV=()=>{$("#vlist").innerHTML=S.vendors.map((v,i)=>'<div class="vi"><div class="vh"><input type="radio" name="dv" data-dv="'+esc(v.id)+'"'+(st.defVendor===v.id?" checked":"")+' title="預設廠商" style="accent-color:#111"><b style="font-size:.86rem">'+esc(v.name)+'</b>'+(st.defVendor===v.id?'<span class="badge">預設</span>':"")+'<div class="sp"></div><div class="pv">'+(v.logo?'<img src="'+esc(v.logo)+'" alt="">':v.fox?'<span class="lg"></span>':"文字 Logo")+'</div></div>'+
   '<div class="vb"><div class="two"><label class="f"><span>名稱</span><input type="text" data-v="'+i+'" data-k="name" value="'+esc(v.name)+'"></label><label class="f"><span>英文／副標</span><input type="text" data-v="'+i+'" data-k="en" value="'+esc(v.en||"")+'"></label></div>'+
