@@ -289,21 +289,25 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
 .s-col .qvnote{color:#2e2a28}
 .qvnote{margin:0;flex:none;font-size:6.2pt;color:var(--muted);text-align:center;letter-spacing:.06em}
 .s-col .qvg{gap:2.4mm}
+.qvq.qfit{display:grid!important;justify-content:center;align-content:center;gap:4mm 4mm;flex:1;width:100%;min-height:0}
+.r2 .qvq.qfit,.nar .qvq.qfit{gap:2mm}
+.qvq.qfit figure{width:auto!important;max-width:none!important;flex:none!important;display:flex;flex-direction:column;align-items:center;gap:.6mm}
+.qvq.qfit figure .qf{width:var(--qw)!important;flex:none!important}
+.qvq.qfit[data-side="1"] figure{flex-direction:row;gap:1.6mm}
+.s-col .qvq figcaption{color:#fff}
+.qvq.qfit[data-side="1"] figcaption{writing-mode:vertical-rl!important;font:900 13pt/1 var(--f-body)!important;letter-spacing:.2em!important}
+.qvq.qfit[data-side="0"] figcaption{writing-mode:horizontal-tb!important;font:900 8pt/1.2 var(--f-body)!important;letter-spacing:.16em!important;margin:0}
+.r2 .qvq.qfit[data-side="1"] figcaption,.nar .qvq.qfit[data-side="1"] figcaption{font-size:9pt!important}
+.s-card .qvq.n3,.s-card .qvq.n4,.s-row .qvq.n3,.s-row .qvq.n4{display:grid;grid-template-columns:repeat(2,auto);gap:1.6mm 2mm}
+.s-card .qvq.n3 figure,.s-card .qvq.n4 figure{max-width:none;width:20mm;flex:none}
+.s-row .qvq.n3 figure,.s-row .qvq.n4 figure{width:15mm}.s-row .qvq.n3 figcaption,.s-row .qvq.n4 figcaption{font-size:5.4pt;margin-top:0}
+.s-row .qvq.n3,.s-row .qvq.n4{height:auto;max-height:none}
 .s-col .qv{background:#2e2a28;color:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9mm 3mm 6mm;gap:4mm}
 .s-col .qvl{width:34mm;height:34mm;border:2.4mm solid #1a1716}
 .s-col .qvn b{font-size:13pt;color:#fff;letter-spacing:.04em}.s-col .qvn small{color:#e6e6e6;font-size:7pt;margin-top:1.6mm}
-.s-col .qvq{flex:1;flex-direction:column;align-items:center;justify-content:center;gap:5mm;width:100%}
-.s-col .qvq figure{flex:none;width:92%;display:flex;align-items:center;gap:1.6mm}
-.s-col .qvq figure .qf{flex:1;min-width:0}
-.s-col .qvq.n1 figure{width:96%}
-.s-col .qvq figcaption{color:#fff;writing-mode:vertical-rl;font:900 13pt/1 var(--f-body);letter-spacing:.2em;margin:0}
 .s-col .r2 .qv{padding:4mm 2mm 3mm;gap:2mm}.s-col .r2 .qvl{width:20mm;height:20mm;border-width:1.4mm}.s-col .r2 .qvn b{font-size:9.6pt}.s-col .r2 .qvn small{font-size:6pt}
-.s-col .r2 .qvq{flex-direction:row;align-items:flex-end;gap:2mm}.s-col .r2 .qvq figure{flex:1;width:auto;flex-direction:column}.s-col .r2 .qvq figure .qf{width:100%}.s-col .r2 .qvq figcaption{writing-mode:horizontal-tb;font-size:7pt;letter-spacing:.12em}
 .land.s-col .qv{padding:7mm 3mm 5mm;gap:3mm}.land.s-col .qvl{width:28mm;height:28mm}
-.land.s-col .qvq{flex-direction:row;align-items:center;gap:3mm}.land.s-col .qvq figure{flex:1;width:auto;max-width:42mm}
-.land.s-col .qvq.n2 figure{flex-direction:column}.land.s-col .qvq.n2 figcaption{writing-mode:horizontal-tb;font-size:9pt;letter-spacing:.2em}
 .land.s-col .nar .qvl{width:20mm;height:20mm;border-width:1.4mm}.land.s-col .nar .qvn b{font-size:9.6pt}.land.s-col .nar .qvn small{font-size:6pt}
-.land.s-col .nar .qvq{flex-direction:column}.land.s-col .nar .qvq figure{flex:none;width:92%;flex-direction:column}.land.s-col .nar .qvq figcaption{writing-mode:horizontal-tb;font-size:7pt;letter-spacing:.12em}
 .land.s-row .qvg{column-gap:6mm}
 .land.s-card .qvb{flex-direction:column;justify-content:center;gap:5mm}
 .land.s-card .qvl{width:26mm;height:26mm}
@@ -385,6 +389,11 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
 .pc .pr span{font:500 9.4cqh/1 "Noto Serif TC",serif}
 .pc .pr b{font:400 10cqh/1 var(--f-body);letter-spacing:.04em}
 .pc .pr b.ask{font-size:6cqh}
+.relp{display:flex;gap:4px}.relp select,.relp input{min-width:0;flex:1;padding:4px 3px;font-size:.78rem}.relp input{flex:1.1}
+.kr{display:grid;grid-template-columns:minmax(0,1fr) auto 150px 58px;gap:6px;align-items:center;margin-bottom:6px;font-size:.8rem}
+.kr .kn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kr .seg{display:flex}.kr .seg button{border:1px solid #111;background:#fff;padding:4px 8px;font-size:.74rem;cursor:pointer}.kr .seg button+button{border-left:0}.kr .seg button.on{background:#111;color:#fff}
+.kr input{min-width:0;padding:4px 5px;font-size:.76rem}
 .pc .prw{display:flex;flex-direction:column;justify-content:center;gap:.8cqh;min-width:0}
 .pc .prw .rel{font:400 5.4cqh/1.1 var(--f-body);letter-spacing:.04em;white-space:nowrap;opacity:.92}
 .pc .pr b.kan{font:500 11cqh/1 var(--f-body);letter-spacing:.06em}
@@ -1075,7 +1084,7 @@ function normalize(d){const b=SAMPLE();d=d&&typeof d==="object"?d:{};const ds=d.
  if(!Array.isArray(ds.promos))st.promos=Array.isArray(d.products)?st.rules.map(r=>({id:uid("pr"),type:"amt",on:true,name:"",scope:"",rep:r.rep,min:r.min,off:r.off})):b.settings.promos;
  {const q0=st.qrv&&typeof st.qrv==="object"?st.qrv:{};st.qrv={on:!!q0.on,orient:q0.orient==="l"?"l":"p",style:["col","card","row"].includes(q0.style)?q0.style:"col",title:String(q0.title==null?"合作攤位":q0.title).slice(0,20),en:String(q0.en==null?"Scan & Follow":q0.en).slice(0,30),note:String(q0.note||"").slice(0,60),
   items:(Array.isArray(q0.items)?q0.items:[]).filter(v=>v&&typeof v==="object").slice(0,6).map(v=>({id:String(v.id||uid("q")),name:String(v.name||"").slice(0,24),sub:String(v.sub||"").slice(0,40),logo:okImg(v.logo)?v.logo:"",
-   qrs:(Array.isArray(v.qrs)?v.qrs:[]).filter(x=>x&&typeof x==="object").slice(0,2).map(x=>({label:String(x.label||"").slice(0,10),url:String(x.url||"").slice(0,400),img:okImg(x.img)?x.img:""}))}))}}
+   qrs:(Array.isArray(v.qrs)?v.qrs:[]).filter(x=>x&&typeof x==="object").slice(0,4).map(x=>({label:String(x.label||"").slice(0,10),url:String(x.url||"").slice(0,400),img:okImg(x.img)?x.img:""}))}))}}
  st.promos=st.promos.filter(p=>p&&typeof p==="object"&&PROMO_RANK[p.type]!=null).map(p=>({id:String(p.id||uid("pr")),type:p.type,on:p.on!==false,name:String(p.name||"").slice(0,60),scope:String(p.scope||""),rep:!!p.rep,min:nb(p.min,0,0,1e9),off:nb(p.off,0,0,1e9),rate:nb(p.rate,0,0,100),n:nb(p.n,0,0,999),m:nb(p.m,0,0,999),price:nb(p.price,0,0,1e9),items:Array.isArray(p.items)?p.items.map(String):[],gn:String(p.gn||"").slice(0,30),gq:nb(p.gq,1,1,99),gpid:String(p.gpid||""),gimg:okImg(p.gimg)?p.gimg:"",gcrop:p.gcrop&&typeof p.gcrop==="object"?{x:nb(p.gcrop.x,50,-50,150),y:nb(p.gcrop.y,50,-50,150),z:nb(p.gcrop.z,1,.2,5)}:undefined,gsz:nb(p.gsz,16,8,40)}));if(st.promoMode!=="stack")st.promoMode="best";
  st.posNo=Math.max(0,parseInt(st.posNo)||0);st.safeDef=nb(st.safeDef,5,0,1e6);
  const products=(Array.isArray(d.products)?d.products:b.products).filter(p=>p&&typeof p==="object").map(p=>{p.id=String(p.id||uid());
@@ -1258,7 +1267,7 @@ function editor(p){const c=catById(p.cat),sec=t=>'<div class="edsec">'+t+'</div>
  '<div class="two"><label class="f"><span>材質</span><input type="text" id="eMat" value="'+esc(p.material||"")+'" placeholder="光固化樹脂、ABS"></label><label class="f"><span>發售</span><input type="text" id="eDate" value="'+esc(p.date||"")+'" placeholder="2026.11"></label></div>'+
  '<label class="f"><span>DM 版面大小（比例格版型）</span><select id="eArea">'+[["","自動（"+(p.feat?"跟主打設定":"跟其他商品設定")+"）"],["50","1/2 頁"],["33.33","1/3 頁"],["25","1/4 頁"],["16.67","1/6 頁"],["12.5","1/8 頁"],["8.33","1/12 頁"]].map(([v,n])=>'<option value="'+v+'"'+(String(p.area||"")===v?" selected":"")+'>'+n+'</option>').join("")+'</select></label>'+
  '<div class="two"><label class="f"><span>小卡張數</span><input type="number" min="0" id="eQty" value="'+esc(p.cardQty==null?1:p.cardQty)+'"></label><label class="f"><span>小卡分類標籤（留白＝「'+esc([catById(p.cat).short||catById(p.cat).name,p.sub].filter(Boolean).join(" . "))+'」）</span><input type="text" id="eCl" value="'+esc(p.cardLabel||"")+'"></label></div>'+
- '<div class="two"><label class="f"><span>預定上市（小卡顯示「2026年1月予約」）</span><input type="month" id="eRel" value="'+esc(p.rel||"")+'"></label><label class="f"><span>上市字樣（留白＝予約）</span><input type="text" id="eRelT" value="'+esc(p.relT||"")+'" maxlength="8" placeholder="予約／上市／發售"></label></div>'+
+ '<div class="two"><label class="f"><span>預定上市（小卡顯示「2026年1月予約」）</span><span class="relp" id="eRel">'+relSel(p,"data-er")+'</span></label><label class="f"><span>上市字樣（留白＝予約）</span><input type="text" id="eRelT" value="'+esc(p.relT||"")+'" maxlength="8" placeholder="予約／上市／發售"></label></div>'+
  '<label class="chk"><input type="checkbox" id="eKan"'+(p.kan?" checked":"")+'> 監修中（小卡以「監修中」取代價格）</label>'+
  '<label class="chk"><input type="checkbox" id="eSold"'+(p.soldout?" checked":"")+'> 標示「完售」'+(S.settings.autoSold!==false?'（庫存歸零時會自動勾選）':"")+'</label>'+
  '<div class="row"><button class="btn sm" id="eDone">完成</button><div class="sp"></div><button class="btn sm warn" id="eDel">刪除此商品</button></div></div>'}
@@ -1266,7 +1275,7 @@ function bindEditor(p,o){if(!p)return;o=o||{};const re=o.re||tabProd,done=o.done
  const bind=(id,k)=>{$(id).oninput=e=>{p[k]=e.target.value;changed()}};
  bind("#eName","name");bind("#eEn","en");bind("#eSku","sku");bind("#ePrice","price");bind("#eDm","dmPrice");bind("#eCost","cost");bind("#eNote","dmNote");bind("#eBadge","badge");bind("#eHl","headline");bind("#eDesc","desc");bind("#eMat","material");bind("#eDate","date");$("#eArea").onchange=e=>{const v=parseFloat(e.target.value);if(v>0)p.area=v;else delete p.area;changed(true)};bind("#eJPY","priceJPY");bind("#eUSD","priceUSD");bind("#eKRW","priceKRW");bind("#eSub","sub");bind("#eCl","cardLabel");
  $("#eQty").oninput=e=>{p.cardQty=Math.max(0,parseInt(e.target.value)||0);changed()};
- $("#eRel").onchange=e=>{const v=e.target.value;if(/^\d{4}-\d{2}$/.test(v))p.rel=v;else delete p.rel;changed(true)};
+ $("#eRel").querySelectorAll("select,input").forEach(x=>{x.onchange=()=>{relSet(p,$("#eRel"),"data-er");changed(true)};if(x.tagName==="INPUT")x.oninput=()=>{relSet(p,$("#eRel"),"data-er");changed()}});
  $("#eRelT").oninput=e=>{const v=e.target.value.trim();if(v)p.relT=v;else delete p.relT;changed()};
  $("#eKan").onchange=e=>{if(e.target.checked)p.kan=true;else delete p.kan;changed(true)};
  $("#eStock").onchange=e=>{const v=e.target.value.trim();if(v===""){p.stock=null;changed();return}const n=Math.round(+v);if(!isFinite(n))return;if(p.stock==null)p.stock=0;stockMove(p,"count",n,{note:"直接修改"});changed();re()};
@@ -1416,8 +1425,9 @@ function cardHTML(p){const c=S.settings.card,v=vendorOf(p),n=num(PR(p)),nm=c.nam
   '<div class="nm'+(len>22?" xl":len>13?" long":"")+'"><b>'+esc(nm)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':"")+(c.sku&&p.sku?'<small class="sku">'+esc(p.sku)+'</small>':"")+(ph?'':'')+'</div>'+
   (ph?'<div class="ph"><img src="'+esc(p.img)+'" alt=""></div>':"")+'</div>'+
   '<div class="b">'+(()=>{const rm=/^(\d{4})-(\d{2})$/.exec(p.rel||""),rel=rm?rm[1]+"年"+(+rm[2])+"月"+(p.relT||"予約"):"";
-   const pr=p.kan?'<div class="pr"><b class="kan">監修中</b></div>':'<div class="pr"><span>'+esc(c.prefix||CS())+'</span>'+(n==null?'<b class="ask">洽詢</b>':'<b>'+n.toLocaleString("en-US")+'</b>')+'</div>';
-   return rel||p.kan?'<div class="prw'+(rel?" r":"")+'">'+(rel?'<small class="rel">'+esc(rel)+'</small>':"")+pr+'</div>':pr})()+'<div class="vd'+(v.sep?" sep":"")+'">'+vendorMark(v)+'</div></div></div>'}
+   const kan=c.bmode==="status"?true:c.bmode==="price"?false:!!p.kan;
+   const pr=kan?'<div class="pr"><b class="kan">監修中</b></div>':'<div class="pr"><span>'+esc(c.prefix||CS())+'</span>'+(n==null?'<b class="ask">洽詢</b>':'<b>'+n.toLocaleString("en-US")+'</b>')+'</div>';
+   return rel||kan?'<div class="prw'+(rel?" r":"")+'">'+(rel?'<small class="rel">'+esc(rel)+'</small>':"")+pr+'</div>':pr})()+'<div class="vd'+(v.sep?" sep":"")+'">'+vendorMark(v)+'</div></div></div>'}
 const PAPERS={A4:[210,297],A3:[297,420],B5:[182,257],Letter:[215.9,279.4]};
 function cardItems(){const c=S.settings.card;
  const base=c.scope==="all"?S.products.slice().sort((a,b)=>catOrder(a.cat)-catOrder(b.cat)||((a.order||0)-(b.order||0))):c.scope==="pick"?S.products.filter(p=>p.card):chosen();
@@ -1452,6 +1462,9 @@ function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  '<p class="note">輸入任何尺寸，字級與區塊會依比例自動縮放；寬小於高時自動改成直式版型（價格與廠商上下排），超長條也會自動調整。</p>'+
  '<div class="hd">樣式</div><div class="chips" id="themes">'+[["dark","深色原版"],["mono","型錄黑白"]].map(([k,n])=>'<label><input type="radio" name="th" value="'+k+'"'+(c.theme===k?" checked":"")+'>'+n+'</label>').join("")+'</div>'+
  '<div class="two"><label class="f"><span>名稱顯示</span><select id="cName"><option value="zh">商品名稱</option><option value="en">英文名稱</option><option value="both">名稱＋英文</option></select></label><label class="f"><span>下方色條</span><input type="text" id="cBand" value="'+esc(c.band)+'" placeholder="#2f3a40"></label></div>'+
+ '<div class="hd">價格 ⇄ 監修中</div><div class="chips" id="bmode">'+[["auto","依每件商品設定"],["price","全部顯示價格"],["status","全部顯示監修中"]].map(([k,n])=>'<label><input type="radio" name="bm" value="'+k+'"'+((c.bmode||"auto")===k?" checked":"")+'>'+n+'</label>').join("")+'</div>'+
+ '<p class="note">下方色帶可以顯示價格，或改成「監修中」；有填預定上市時，會在上面加一行「2026年1月予約」。每件商品在這裡切換，或到商品編輯裡設定。</p>'+
+ '<div id="kanList">'+[...new Set(items)].map(p=>'<div class="kr" data-kp="'+esc(p.id)+'"><span class="kn">'+esc(p.name)+'</span><div class="seg"><button data-kv="0" class="'+(p.kan?"":"on")+'">價格</button><button data-kv="1" class="'+(p.kan?"on":"")+'">監修中</button></div><span class="relp">'+relSel(p,"data-kr")+'</span><input type="text" data-krt value="'+esc(p.relT||"")+'" placeholder="予約" maxlength="8" title="上市字樣"></div>').join("")+'</div>'+
  '<label class="chk"><input type="checkbox" id="cPh"'+(c.photo?" checked":"")+'> 放商品照片</label><label class="chk"><input type="checkbox" id="cSku"'+(c.sku?" checked":"")+'> 顯示商品編號</label>'+
  '<div class="hd">細項設定</div>'+
  '<p class="note">字級單位 pt，留白＝依卡片尺寸自動縮放（灰字為目前自動大小）。</p><div class="fsz">'+
@@ -1470,14 +1483,19 @@ function tabCard(){const st=S.settings,c=st.card,f=cardFit(),items=cardItems();
  '<div class="two"><label class="f"><span>卡片間距 mm（0＝共用裁切線）</span><input type="number" min="0" step=".5" id="cGap" value="'+c.gap+'"></label><label class="chk" style="margin-top:22px"><input type="checkbox" id="cMk"'+(c.marks?" checked":"")+'> 裁切線</label></div>'+
  '<div class="hd">廠商（自動連結）</div><p class="note">商品的名稱／英文／編號／子分類／分類包含「關鍵字」時，自動套用該廠商的 Logo；都沒對到就用預設廠商。也可以在商品裡手動指定。</p><div class="vlist" id="vlist"></div><button class="btn sm ghost" id="addV">＋ 新增廠商</button>'+
  '';
- const sample=items[0]||S.products[0];const drawPv=()=>{const k=Math.min(1,330/(c.w*3.78),220/(c.h*3.78));$("#cpv").innerHTML=sample?'<div style="zoom:'+k+'">'+cardHTML(sample)+'</div>':'沒有商品';$("#cpv").firstChild&&($("#cpv").firstChild.style.setProperty("--band",c.band||"#2f3a40"))};drawPv();
+ let pvP=null;const drawPv=()=>{const sample=pvP||items[0]||S.products[0];const k=Math.min(1,330/(c.w*3.78),220/(c.h*3.78));$("#cpv").innerHTML=sample?'<div style="zoom:'+k+'">'+cardHTML(sample)+'</div>':'沒有商品';$("#cpv").firstChild&&($("#cpv").firstChild.style.setProperty("--band",c.band||"#2f3a40"))};drawPv();
  const re=(all)=>{changed(true);if(all)tabCard();else drawPv()};
  $("#cName").value=c.name;$("#cOri").value=c.orient;
  document.querySelectorAll("#sizes input").forEach(r=>r.onchange=()=>{c.w=+r.dataset.w;c.h=+r.dataset.h;re(true)});
  const sz=()=>{const w=parseFloat($("#cW").value),h=parseFloat($("#cH").value);if(w>=2&&h>=2){c.w=Math.round(w*10*10)/10;c.h=Math.round(h*10*10)/10;re()}};
  $("#cW").oninput=sz;$("#cH").oninput=sz;$("#cW").onchange=()=>tabCard();$("#cH").onchange=()=>tabCard();
  document.querySelectorAll("#themes input").forEach(r=>r.onchange=()=>{c.theme=r.value;re()});
- $("#cName").onchange=e=>{c.name=e.target.value;re()};$("#cBand").oninput=e=>{c.band=e.target.value;re()};
+ $("#cName").onchange=e=>{c.name=e.target.value;re()};
+ document.querySelectorAll("#bmode input").forEach(r=>r.onchange=()=>{c.bmode=r.value;re()});
+ document.querySelectorAll("#kanList .kr").forEach(row=>{const p=S.products.find(x=>x.id===row.dataset.kp);if(!p)return;
+  row.querySelectorAll("[data-kv]").forEach(b=>b.onclick=()=>{pvP=p;if(b.dataset.kv==="1")p.kan=true;else delete p.kan;row.querySelectorAll("[data-kv]").forEach(x=>x.classList.toggle("on",x===b));re()});
+  row.querySelectorAll("[data-kr]").forEach(x=>{x.onchange=()=>{relSet(p,row,"data-kr");pvP=p;re()};if(x.tagName==="INPUT")x.oninput=()=>{relSet(p,row,"data-kr");pvP=p;re()}});
+  row.querySelector("[data-krt]").oninput=e=>{pvP=p;const v=e.target.value.trim();if(v)p.relT=v;else delete p.relT;re()}});$("#cBand").oninput=e=>{c.band=e.target.value;re()};
  $("#cPh").onchange=e=>{c.photo=e.target.checked;re()};$("#cSku").onchange=e=>{c.sku=e.target.checked;re()};
  $("#cCur").onchange=e=>{st.cur=e.target.value;re(true)};$("#cPre").oninput=e=>{c.prefix=e.target.value;re()};
  document.querySelectorAll("[data-sym]").forEach(x=>x.oninput=e=>{st.curSym[x.dataset.sym]=e.target.value;re()});
@@ -1518,6 +1536,10 @@ function featCard(p){const c=catById(p.cat),ks=dmPhotos(p);
  '<div class="tx"><h3>'+esc(p.name)+'</h3>'+(S.settings.showEn&&p.en?'<div class="hl" style="font:500 5.6pt var(--f-display);letter-spacing:.08em;color:var(--muted)">'+esc(p.en)+'</div>':"")+(p.headline?'<div class="hl">'+esc(p.headline)+'</div>':"")+'<div class="pr">'+priceHTML(p)+(p.dmNote?'<span class="nt">'+esc(p.dmNote)+'</span>':"")+'</div></div></article>'}
 function offerHTML(){const st=S.settings,ls=ruleLines().concat((st.offers||"").split(/\n/).map(s=>s.trim()).filter(Boolean));const gf=giftsHTML();if(!st.showOffer||(!ls.length&&!gf))return"";
  return'<div class="offer"><div class="bar"></div><div class="bd"><b>現場優惠</b><small>SPECIAL OFFER</small>'+(ls.length?'<ul>'+ls.map(l=>'<li>'+esc(l)+'</li>').join("")+'</ul>':"")+gf+'</div></div>'}
+/* 預定上市：年／月下拉（不依賴瀏覽器的 month 輸入框） */
+function relSel(p,a){const m=/^(\d{4})-(\d{2})$/.exec(p.rel||"");
+ return'<input type="number" inputmode="numeric" min="1900" max="2999" step="1" '+a+'="y" value="'+(m?m[1]:"")+'" placeholder="'+new Date().getFullYear()+'" title="年份（自由輸入）"><select '+a+'="m"><option value="">月</option>'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'"'+(m&&+m[2]===i+1?" selected":"")+'>'+(i+1)+' 月</option>').join("")+'</select>'}
+function relSet(p,box,a){const y=String(box.querySelector('['+a+'="y"]').value||"").trim(),m=box.querySelector('['+a+'="m"]').value;if(/^\d{4}$/.test(y)&&m)p.rel=y+"-"+String(m).padStart(2,"0");else delete p.rel}
 const QRF_K="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAeAAAAIECAQAAABr4DUXAAAUe0lEQVR42u3dq3ocSZoG4M/TTRoGHZh0YC5cWKbLZDqsBBfKlyDDXSZdggQXqugwJx2mvAQlbaYFlVWqKp2qdMxwv6+eti1ZbulJ6VNE/HH6LcBLHOXv6T0GqNFJbnKdEw8C6lNyndvc5jbN534iv/tawMHmKRmSDB4FvKQFbD/xo7dj+3uTm0/9PCC1FpBucvppH/0it/k5hvjMFwMOM8tVbnOdks8rXzVpc5ST3HzSZwGVanMzvpx8Stt/m5vMx9ea3ObIlwQOaQFv1xFuP3zsfZXbXGy85WeuPvNh/M33A9V1oDPWgJd/zodWn9v0+b7xli6tTjQc1oH+maNxHDz78OrzyU6kb1WiYf828DbXaZM0YzW4fFj3+eeDH++n9Viwr5+5zfW4/mk5Ip1/6Ni7faBLf+rLAvtocrOOURlfv/qw7vNjc88Xn72gEurpQG9H9qPGoFe5ze2DI+7mkya0oDpnub3Xaf65Na2Td6p8P75w8sh6LMjee4CuNzqsJSVtbt69Fn210XVffeTNlVkXvjiw3wj4ZKtlbJKcvvM4+DS3uc312M6WzNKuy2glZ7n5tGWdkLrWYG13oNuxnHX9juPgZlz1NX+kc71sm2exHxjydCU4GdJtdGOPskiTPt9zmq/vNu4uSbrM1quehyRdugzpsshxzlLSZuELBHlmDvhqI76nmY1tcHLxTpsKlrO/tw++3OQqJ5nnIjcfuKAEqh0Bb07YzDNLyXwcjTa5eofZ2FX3+XZjA8Xdy12Qb+xKgjy7kW8Zk+USjjbJ2fh6SXLyDpM5V0+0v7cbQb5RiYbn54Bv1tXfJslFTsaR8UXmOcn1B3afd6N8qxINeWYrwcVW/fckyVGu0uTnGKKzN551vtk7wDefV4mGWuaALx6oTJ+NQVuGbf6mW/f3i++qDdaJhjy+D/h2a8FGm5L5+nC5VTv4VtXg+UHxvb23UivmgWGzBV6Wrk4ypElJkzbDOCIextCWDGkzz4+8fu3z6YFnPpcMKZltzFID2S5hPTz23H79+g2mk64PbH9XbfCVLxTkiQmdh2di33YsevKC+K4+OzuD4dGN/PtWhI9eVb662bv6fD/CJ06lhNwrYZX1SHefCB698t6jvLgUNhNgeG0sZi/uypZXTkQ1H7ucQ4CpZR/SYfXg+YsXbDYHtPUPfeTGNBJsx7d5gzZ7NfHUpM+Qdn096JA+Q5J+DHBeuQDEVBKpf+Fj8ylrkjfLSbN1cC/yM1cbCz7uF72uc52fOcr8gGLZ42uitcCkxkpxM3Y/Z2nSjO1Ql/OxbfuYDnQ2ilGLzHOUZv3DZFhfybL746aMe4qT4cUd6FUnusnM5n5qCm6bi/zM9SMt101OX1XYKeutCoe2hic7O3lvH/0Mb148dfTQ/8tB71QT3ot7K6Fu1psLrtaheM2ZVc0Lu7V3O3VvP/Dlg9djqULz8pbxND9zlDJ2PIet7uly5XKyyLf0aXL14hnSdiw2Hf75LavCpYqimwDzwU5zMo4ph0fGlCVD+hylS5eSsxdGePbihRXDJ4R3talBgMm0l1YcjQWffiMmd8FdTc7MxjY6aXL6oo5084owHR75IR89b/0qX3wnkpedELm5lW+3rStZZBi/jctYjU5mGfL1wFnSkuuDllG+1l2luhwc5rt/2ec/3uhHAeS9Dpi7zXWuc5uze3Xiq5yNZazV35+M1eTrF95KdPMGteKbJ17eupA11wIz5fZ31Xme5TIls3wbZ4GXre73nKXJeRa5yGWOc5E2x+lzlXJgGzx/5STUy1rh3d/LemBQxna2bLxPeWDcvci36QS4/fijQsiUJ4/mWWQYFx52maVfn4KxKmAdpc9lSo5yPq4w7nKZoxzl8sllDqubF/qt68tmGTaqu/tXlocH/tyNf+q2PuNuHP+uYjqk2XhLGTvGy/fuNj6D7ffIuu69T/27f/2Cjy8T/RnItL18TPr8vxzGXxcbI+hmpyzVHFCUWo3S+/EIni5ZF962Y3Z3NE9Z/6vmxTXwfT7Hb7l87wCfZf7CeTh+XYtxa0DZmfsdnonTeWbP9ubKL/NDbh/Hr4vw7888youx86IFZrOdanOZsrPxbth5rWSzSr1cFT2MxZ3yym/88sYxyrvMCO/zJM/Sv2b30pcnR76nmX3KZDjTj/BlupxsdE6X7fKy49jubGvv0q9njX037T7JPl9fvt3jyxPl+7NXbG3m1//GW4zR7MdDbGYZ0qfPeYb1oo0hi/TpMsv8kRljT7Jk8fKrUb88Gt+LD50+p8ZvvCGLlPXL3d/048b55Z8zHjQz/FIj3Ld9kj/y/S0DLL4cWk8eRPRVxa5vL5tS+vLI/kudZw4rEJV7by0br/leen4k/KLFl18ePEJb6Qo+OsLnOT78H/6W+/O+R+ILH+qPDPlH+vz7tS3wUS7EF2rpRv+2s/jr//Jnkj88T/jwNvjvyaGlrL/tdJ+LggN8Wis8P3Tb0N+2Ni0oXkE+cellOfREy9+2zhfUfYbPLmX9+5BS1t90n2FSTl7ShT7SfYYJdKOHtIccx/NlvfZK+wuZxOq2Pl/3nU5ajoH/J7P8Kb4wgXHwn2ky5F/7t8DteBVEmfgGafj16s6vbIO/JLmweBImtirrOOf7BXiWixx2RIk2GN6i/X1sy+6Qki7/kT1P+N3/5reb3ObMk4c3MH8ieZsXlOfpaaRG9RmqGSG73Ax+HQIMAgwIMCDAkL/GxSwCDKm2Bi3AMM3Wt9vvuhUBhmluKxRgsJADUMQCDuxECzBogYGP1muB4RdvfwUYKl7GIcAwzWvOegEGRSxAFxo4JLw2M0DFnWddaKi8lCXAUG2AT/e5p1CAYXqroEtKkpPnW2EBhilqMqTkVICh3ggfPXdXsABDJrqdoSQ5fTrCAgxT1KYZR8RnT92SJMCQCW/oH5Kn2mABhmkvpxwyy5EAQ6rczjAkOX1sQkmAIZOsQZexFS5JmscWdQgwTLHz3IxFrNV4eP5wKUuAYZqd535cEb0sZ5WH22ABhmmGuN9qkYe0D5WyBBimfzL0ciw8F2CoYwxc0uxs6x+2xsUCDJMOcfNAZXouwFBHGWt44K2tAEMtE0nbgS4paXcjLMAw1RCXnfZ3uN+xFmCooUNdMuRHsrucQ4ChFpfpMttulwUY6jnmvU+z3QYLMEy9Az2MMZ6n7HaiBRjqaIOHzNJnyNFmIUuAYfoFrNXv51lsV6IFGOoJc5NuuxMtwDD99ne1LuteJ1qAoZ4Lz/oscpnmbj2WAEOqKWMNGbLIxjmVAgw1FLCSIYtxk/+wPjVagCG13NSwPCnrMotk1YkWYJj2Ao6VLk2OMkvSpayO1xFgmPrId9n+9mnG1xYZxmNnBRgqWAOdcQFHl24M87gzWIChlrsKh/TjWR39qnstwFDDGdFd2nEaaRVnLTBUoktJSb8+K7rLeOTO754NTLyANaRLu/H6skI90wJDLbc0NBsd6NW1KwIMqaGA1Y8d6CbztOuj34sAQw0BbpN04+zvqg5dMhNgqGEP0mx9U2G/fWuhAEMmXoEe0mysx7q7u7CoQsP0A7zqOPf3dyppgWGqI99hDO5sfd3o3ZWjzfI/AYYpX262vFAlG8Wru6UcvQBDJntDcMkwrsG6W31VdKGhnr1I3biJcLkD6S7ARYBh6hHuxl1Iw7id8G4tVknSCjDUcSpWl3anDh3zwDD1Q3WWtxEu111t7ANerYYWYJhygJvxPMqy0/4WAYYph7ekHxdx9OnHOxmGrc61aSTItLfxL0/jSJqdABdH6kAmXIFebdofxuN0tjnYHSa+D6msV0G367dk+6h3AYZM9iaGMo6Gm7ECXXYPfrcbCaYb4NWB7sszObLTkdYCw8RPgh7GevRm1zopaZdzwgIM09Sur1IpY+f5rv2dpTgTCzLpOvQytM3YCj8wiSTAMP1zobut7nOynETqdKFh6gEexjp0txXg1rnQkMmvhN48mWPXpQDD1DX3xr9Jk3ZcYCnAMOm9wMPWUXarABfXi0Id3eiyNf+bMdbjzmArsSCTPVZ2tXF/2FrIMUtZjoC1wDBViyzG6PY7CzxmGcapJQGGTHlL4f0KdDPuDRZgyJTrz9sXqpSNunRvJRZMP8DZmEIaxrfOU3KuBYYaDnYfdjrQ7ViD1gJDaqhD39/isBBgyOSPtOvvLeFIZhlyfveqAMN0L/be7UDPxmPuBBgy/SJWvxPh5RKOToAhlWzo393acL75BgGGqW/oz8YarH57XZYAw1QDvFuFPrm3sV+AIdPdTri9C3iWIYvtd7IbCTLhg2VXUW4zG687E2CoYifwXUs8y1mSIZc7O5N0oWHCl5vdjX6XVelu990EGKY4+u3XHehkljZdkn53BCzAMM329zKLlHEp5dG4hOP8/tpoY2CY9jxwk9n45/P77yTAkEnejFTGzfzzNBmSLB7Ym6QLDZNuf0vm6051BBhSTSmrT3I03k14KcCQyi74bnM6dpzPH34nAYapTiUtVz8nSXd/BliAYdpmmY3j4MuHClgCDFN2OrbE3WMdaAGG6W5kaMdzsc4fa38FGDLZ8ziGdGlz+Xj7K8Aw3QCfjwsoI8BQW4C7DGnu7wAWYKhlFvjJ8a8AQyY7D1zSpn+6A20zA0x3DNzk+On2VwsMmfDdDOfPvYsAw1Rb4B/Pv5suNGSiZazu+XfSAkMmfSqlAMOvSoBhqidyCDBogQEtMKAFBgQYJr+QQ4BBgIFYyAEYA4MutACDFhh4h9Z3SEkjwPCLr8USYNCFBgQYEGAQYECAAQEGBBgEGBBgQIBBgAEBBgQYEGAQYECAAQEGBBgEGBBgIA/czLCX3z0pSKW3A2uBYYptb5deCwy1Ok/jXGj4xW9GEmCYotb1olCvJp0WGPKrTyMJMExTL8CQaueBjYGh4gg3+9wQLMAwxRHw4IJvqLkLXdIKMNQa4CZzAYZ6QzzLkQBDnSWsJDl5biQswDC18A7rDYVNLp4eCQswTDfGSft0hAUYMtGJpOXvJVc5S5P2oR1KAgzTDHDZWBU9z89c5SzbGx4aG/ph2l3oMi6rLElmOUufPiUlbdr0+SbAMO0t/UPKurA1392xJMAw7e2EZePX7Q0OiwwCDDWeVjmk5FIRC2otcS3SCTDUdzb0kKTPt8QYGDLRU7HKE/EtOV6Oh7XAUFMLvIzv91zGQg6ocnnHeX7EzQxQ2dHuQ0qGfM95XK0CmfbR7mVn2igp6fI9i7gbCSpYRrm5pGPZdf6+e1alAMNUu9DDRjGry/lm11mAYernQpfxgPfLXD521YoAQyZabx7S5zLnTx3xLsAwzfj+yPnz16uYB4Zp6va5HUmAoWICDAIMCDAgwCDAgAADAgwIMAgwIMCAAIMAAwIMCDAgwCDAgAADAgwIMAgwIMCAAIMAAwIMCDAgwCDAgAADAgwIMAgwIMCAAIMAAwIMCDAgwCDAgAADAgwCDAgwIMCAAIMAAwIMCDAgwCDAgAADAgwCDAgwIMCAAIMAAwIMCDAgwCDAgAADAgwCDAgwIMCAAIMAAwIMCDAgwCDAgAADAgwCDAgwIMCAAIMAAwIMCDAIMCDAgAADAgwCDAgwIMCAAIMAAwIMCDAIMCDAgAADAgwCDAgwIMCAAIMAAwIMCDAIMCDAgAADAgwCDAgwIMCAAIMAAwIMCDAIMCDAgAADAgwCDAgwIMAgwIAAAwIMCDAIMCDAgAADAgwCDAgwIMAgwIAAAwIMCDAIMCDAgAADAgwCDAgwIMAgwIAAAwIMCDAIMCDAgACDAHsEIMCAAAMCDH+hAA8ZPAioNcAlJRFiqM/vY/tbUjKkeCBQW4AXGdJmJr5QX4CbnCQZ0qfRCkOdRaySIZ3HATUWsZKk8TCgznngso4xUOlCjsYIGFJZEWtFKwwVt8AWckDVXehLIYY6AzykpM3CumioMcAlQ9pxIYcIQ4Ut8KVSFtQY4CHJkIXwQq1d6C5tZrrPUONKrEV68YVUuJBjSJeSI91nqLEFXqQfK9BAdS3wbH0qB1BdgIvoQu3TSEDF+4EB50IDHxngYTxSVogh9RWxzjOkzXxcDw1U1QIv0uU4X7MwEwz1BXieq1ykz9dcijDUFuA2yVF+jtsJgaoC3KzngVuPA+qcB+4zy5EONNS5H7jLSRpLOqDOALtYBSq+G6nJQgcaat3M0KSYCYZ6T6VshBfqPdRO+QoqvlqljBd9A1UGuBvPhwZs6AfyIcfKZvzVxSpQ4TxwGW9mMI0E1Z3IMeRHvuZY2wv1daH7/EifNmeZeRxQW4DbnG2shNYKQ2Vj4MbJlFB3FVrLC9VerQJUvhILEGBAgAEBBgEGBBgQYECAQYABAQYEGAQYqOtEDqDaALsTCSoOcOchgC408EmnUrqPASoNcOtEDqg3wMUoGGqeB9Z9hmoD3Asw1NyFNgaGigMMaIGBfMLdSI3HAB9ueJsANwde693mxLOHV2ufifZeAf+SG11omFjbXHKZb/sGuH/iZ8E7NfzAI03nkJI+X9Pve7nZ8p+87oMCbzcy/r5ffFfTSLYzwHTa5ctc5qAjdYQXpjL67XOcg7YTNgIMk4nw8SF5XLXAg7EtTKD9Pc8iBx6pU1KMgmEC8V3kew5cSnmcYQww8JnV54NGv0u/ZciQef6dkuQPzxE+Kb4lx/nX4QFOuvxnkj/TZBBh+AR/puRH/jcvvJnhOCWXutJQz+j3rgVOhvT571zmH0n+1ArDB8e3y3/lz5cHOOlT8o8sMhNg+PClG//cd+nkYwFO/pVZ/kiMhOFD4zvkn4cXr7LejbTpIrPYrgAfuXHheP+Vz88FOLnK7C+0KmvYa7/VYCcW77jv6Pw1/5Mv9755r9K+Uy26PNiB+MwVYGWvYBd7oXmn777j18X3foCTJhcHbfB/WYtXxqnrz/4ZOKQfxyFlPBvs/gFDw1jmy7s9F/6aLfD318b3oQAnJfM3/2T7MS6rdncZ4CZDhjSfdqxen25jI0dJxs+k2Ypwlz5JcYsUb6o7bNvCw/4fYiL0bS3szkIAAAAASUVORK5CYII=";
 function qrFrame(inner,w){return'<span class="qf'+(w?" w":"")+'"><span class="qi">'+inner+'</span><img class="qfr" src="'+QRF_K+'" alt=""></span>'}
 const qrInner=q=>q.img?'<img src="'+esc(q.img)+'" alt="">':q.url&&q.url.trim()?QR.svg(q.url.trim()):"";
@@ -1529,13 +1551,18 @@ const QRV_MINI={col:'<span style="display:flex;gap:2px;flex:1"><i class="k" styl
 const qrvQs=v=>(v.qrs||[]).filter(q=>q.img||(q.url&&q.url.trim()));
 const qrvItems=()=>((S.settings.qrv||{}).items||[]).filter(v=>v.name||qrvQs(v).length);
 function qrvLogo(v){return'<span class="qvl">'+(v.logo?'<img src="'+esc(v.logo)+'" alt="">':'<b>'+esc((v.name||"?").slice(0,1))+'</b>')+'</span>'}
-function qrvCodes(v,w){const qs=qrvQs(v);return qs.length?'<div class="qvq n'+qs.length+'">'+qs.map(q=>'<figure>'+qrFrame(qrInner(q),w)+(q.label?'<figcaption>'+esc(q.label)+'</figcaption>':"")+'</figure>').join("")+'</div>':""}
+function qrvCodes(v,w,fit){const qs=qrvQs(v);let st="";
+ if(fit){const n=qs.length,lab=qs.some(q=>q.label);let best=null;
+  for(const g of n>=2?[1,2]:[1]){const r=Math.ceil(n/g),side=g===1&&lab,s=Math.min((fit.W-(g-1)*fit.gap-(side?7:0))/g,(fit.H-(r-1)*fit.gap-(!side&&lab?r*5:0))/(r*1.075),fit.max);if(!best||s>best.s+.5)best={g,s,side}}
+  if(best)st=' style="--qw:'+best.s.toFixed(1)+'mm;grid-template-columns:repeat('+best.g+',auto)" data-side="'+(best.side?1:0)+'"'}
+ return qs.length?'<div class="qvq n'+qs.length+(fit?" qfit":"")+'"'+st+'>'+qs.map(q=>'<figure>'+qrFrame(qrInner(q),w)+(q.label?'<figcaption>'+esc(q.label)+'</figcaption>':"")+'</figure>').join("")+'</div>':""}
 function buildQrv(host){const q=S.settings.qrv,its=qrvItems(),n=its.length,sty=q.style||"col",pg=document.createElement("div");pg.className="page qrv s-"+sty;
  const land=q.orient==="l";if(land)pg.classList.add("land");
  const cols=land?(sty==="row"?(n>3?2:1):sty==="card"?(n<=3?Math.max(n,1):3):Math.max(n,1)):(sty==="row"?1:sty==="card"?(n<=1?1:2):(n<=3?Math.max(n,1):n===4?2:3)),rows=Math.ceil(n/cols);
  pg.innerHTML='<div class="qvbd">'+
   '<div class="qvg'+(rows>1?" r2":"")+(n===1?" one":"")+(land&&sty==="col"&&n>=4?" nar":"")+'" style="--qc:'+cols+(sty==="row"?";grid-template-rows:repeat("+Math.max(rows,land?2:3)+",minmax(0,1fr))":"")+'">'+its.map((v,i)=>{const nm='<div class="qvn"><b>'+esc(v.name||"")+'</b>'+(v.sub?'<small>'+esc(v.sub)+'</small>':"")+'</div>';
-   if(sty==="col")return'<div class="qv">'+qrvLogo(v)+nm+qrvCodes(v,true)+'</div>';
+   if(sty==="col"){const pw=land?210:148,ph=land?148:210,W=(pw-8-2.4*(cols-1))/cols-6,small=rows>1||(land&&n>=4),logo=small?20:(land?28:34),Hp=(ph-8-2.4*(rows-1)-(q.note?6:0))/rows,H=Hp-(small?7:(land?12:15))-logo-(small?12:16)-(small?6:9);
+    return'<div class="qv">'+qrvLogo(v)+nm+qrvCodes(v,true,{W,H,gap:small?2:4,max:n===1?75:60})+'</div>'}
    if(sty==="card")return'<div class="qv"><div class="qvh">'+nm+'</div><div class="qvb">'+qrvLogo(v)+qrvCodes(v)+'</div></div>';
    return'<div class="qv"><i>'+String(i+1).padStart(2,"0")+'</i>'+qrvLogo(v)+nm+qrvCodes(v)+'</div>'}).join("")+'</div>'+
   (q.note?'<p class="qvnote">'+esc(q.note)+'</p>':"")+'</div>';
@@ -1546,7 +1573,7 @@ function tabQrv(){const st=S.settings,q=st.qrv,re=()=>changed();
  '<div class="hd">版型樣式</div><div class="lpick" style="grid-template-columns:repeat(3,minmax(0,1fr))">'+QRV_ST.map(([k,n,d])=>'<button data-qs="'+k+'" class="'+(q.style===k?"on":"")+'"><span class="mini">'+QRV_MINI[k]+'</span><b>'+n+'</b><small>'+d+'</small></button>').join("")+'</div>'+
  '<div class="hd">方向</div><div class="chips" id="qvO">'+[["p","直式"],["l","橫式"]].map(([k,n])=>'<button data-qo="'+k+'" class="'+((q.orient||"p")===k?"on":"")+'">'+n+'</button>').join("")+'</div><p class="note">橫式在畫面上橫著顯示；列印時會自動轉 90° 印在同一張紙上，印出後橫著看。</p>'+
  '<label class="f"><span>頁尾小字（選填）</span><input type="text" id="qvN" value="'+esc(q.note||"")+'" maxlength="60" placeholder="例：掃描追蹤，活動結束也找得到我們"></label>'+
- '<div class="hd">廠商（最多 6 家，每家最多 2 個 QR）</div><div class="vlist links" id="qvl"></div>'+
+ '<div class="hd">廠商（最多 6 家，每家最多 4 個 QR）</div><div class="vlist links" id="qvl"></div>'+
  '<div class="row"><button class="btn sm ghost" id="qvAdd">＋ 新增廠商</button><button class="btn sm ghost" id="qvImp">從「廠商」名單帶入</button></div>';
  $("#qvOn").onchange=e=>{q.on=e.target.checked;if(q.on&&!q.items.length)toast("先新增廠商並填入 QR 連結");changed(true)};
  document.querySelectorAll("[data-qs]").forEach(b=>b.onclick=()=>{q.style=b.dataset.qs;if(!q.on){q.on=true}changed(true);tabQrv()});
@@ -1555,7 +1582,7 @@ function tabQrv(){const st=S.settings,q=st.qrv,re=()=>changed();
   '<div class="vb"><div class="two"><label class="f"><span>名稱</span><input type="text" data-qk="name" value="'+esc(v.name)+'" maxlength="24"></label><label class="f"><span>一句介紹</span><input type="text" data-qk="sub" value="'+esc(v.sub||"")+'" maxlength="40" placeholder="例：超帥 1/12 軍事武器槍械"></label></div>'+
   '<div class="row" style="margin-bottom:8px"><label class="btn sm ghost" style="cursor:pointer">'+(v.logo?"換 Logo":"上傳 Logo")+'<input type="file" accept="image/*" data-ql hidden></label>'+(v.logo?'<button class="btn sm warn" data-qlx>移除 Logo</button>':"")+'</div>'+
   v.qrs.map((x,j)=>'<div class="lk" style="grid-template-columns:76px minmax(0,1fr) auto 28px" data-qj="'+j+'"><input data-qqk="label" value="'+esc(x.label)+'" placeholder="蝦皮／粉專" maxlength="10"><input data-qqk="url" value="'+esc(x.url)+'" placeholder="'+(x.img?"已使用上傳的 QR 圖":"https://… 連結")+'"'+(x.img?" disabled":"")+'><label class="btn sm ghost" style="cursor:pointer">'+(x.img?"換圖":"QR 圖")+'<input type="file" accept="image/*" data-qqu hidden></label><button class="btn sm warn" data-qqx>✕</button></div>').join("")+
-  (v.qrs.length<2?'<button class="btn sm ghost" data-qqa style="margin-bottom:8px">＋ QR</button>':"")+'<p class="note" style="margin:0 0 8px">貼連結會自動產生 QR；已經有 QR 圖片也可以直接上傳。</p></div></div>').join("")||'<p class="note">還沒有廠商。按「＋ 新增廠商」或從「廠商」名單帶入。</p>';
+  (v.qrs.length<4?'<button class="btn sm ghost" data-qqa style="margin-bottom:8px">＋ QR</button>':"")+'<p class="note" style="margin:0 0 8px">貼連結會自動產生 QR；已經有 QR 圖片也可以直接上傳。</p></div></div>').join("")||'<p class="note">還沒有廠商。按「＋ 新增廠商」或從「廠商」名單帶入。</p>';
   const it=el=>q.items[+el.closest("[data-qi]").dataset.qi],qq=el=>it(el).qrs[+el.closest("[data-qj]").dataset.qj];
   box.querySelectorAll("[data-qk]").forEach(x=>x.oninput=()=>{it(x)[x.dataset.qk]=x.value;re()});
   box.querySelectorAll("[data-qqk]").forEach(x=>x.oninput=()=>{qq(x)[x.dataset.qqk]=x.value;re()});
