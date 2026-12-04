@@ -418,7 +418,7 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
 .pc .vd.sep .vt{border-left:calc(.3 * var(--cw)) solid #111;padding-left:calc(1.4 * var(--cw))}
 /* theme: dark (original card) */
 .pc.dark{background:#111;color:#fff}
-.pc.dark .t{background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.06),transparent 40%),#111}
+.pc.dark .t{background:#111}
 .pc.dark .rule{color:#a3a7a9}
 .pc.dark .b{background:var(--band,#2f3a40)}
 /* theme: mono (catalog look) */
@@ -903,6 +903,8 @@ img.lgi{display:block;flex:none;width:9mm;height:9mm;object-fit:contain}
   .sheet.land.a5{width:148mm;height:210mm}.sheet.land.a5>.page{transform:translate(148mm,0) rotate(90deg)}
   .sheet.land.a4{width:210mm;height:297mm}.sheet.land.a4>.page{transform:translate(210mm,0) rotate(90deg) scale(1.41892)}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html.iosfit .sheet,html.iosfit .csheet{zoom:var(--fz,1)}
+  .mod,#m-dm,.app,.view,#preview,#sheets{background:#fff!important}
 }
 </style>
 </head>
@@ -1747,14 +1749,24 @@ $("#printBtn").onclick=()=>printNow();
 /* ---------- 列印：iOS 主畫面 App 不支援 window.print，提供替代方式 ---------- */
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const STANDALONE=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
-let printSeen=false;addEventListener("beforeprint",()=>{printSeen=true});
+let printSeen=false;addEventListener("beforeprint",()=>{printSeen=true;if(IOS)iosFit(true)});
 function printNow(){
  if(typeof dmDirty!=="undefined"&&dmDirty&&typeof render==="function")render();
+ if(IOS)iosFit(true);
  if(IOS&&STANDALONE){printHelp(true);return}
  printSeen=false;
  try{window.print()}catch(e){printHelp(false);return}
  if(IOS)setTimeout(()=>{if(!printSeen&&document.visibilityState==="visible")printHelp(false)},1600);
 }
+/* iOS 不理會 @page 尺寸、會自動加白邊：把每頁縮到 A4／Letter 可印範圍內（約 180×250mm） */
+function iosFit(on){
+ const sh=$("#sheets");if(!sh)return;document.documentElement.classList.toggle("iosfit",!!on);if(!on)return;
+ const z=sh.style.zoom;sh.style.zoom=1;
+ sh.querySelectorAll(".sheet,.csheet").forEach(el=>{el.style.removeProperty("--fz");let w=el.offsetWidth,h=el.offsetHeight;if(el.classList.contains("land")){const t=w;w=h;h=t}
+  const f=Math.min(1,680/w,945/h);if(f<1)el.style.setProperty("--fz",f.toFixed(4))});
+ sh.style.zoom=z;
+}
+addEventListener("afterprint",()=>{if(!IOS)iosFit(false)});
 function printHelp(app){
  cur=null;$("#mTitle").textContent="列印／存成 PDF";
  $("#mBody").innerHTML=(app?'<p class="note"><b>從主畫面打開的「擺攤工具箱」App，iPhone／iPad 不允許網頁叫出列印視窗</b>，所以按鈕沒有反應。請用下面任一種方式：</p>':'<p class="note">這個瀏覽器沒有叫出列印視窗。可以改用瀏覽器自己的列印功能，或下載列印檔：</p>')+
@@ -1769,9 +1781,10 @@ function printHelp(app){
 async function printFile(){
  if(typeof dmDirty!=="undefined"&&dmDirty&&typeof render==="function")render();
  const sh=$("#sheets");if(!sh||!sh.children.length){alert("目前沒有可列印的頁面");return}
+ iosFit(true);
  const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
  const fl=document.querySelector('link[href*="fonts.googleapis"]');
- const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擺攤DM列印</title>'+(fl?'<link rel="stylesheet" href="'+fl.href+'">':'')+'<style>'+css+'\nhtml,body{height:auto;background:#fff}body{margin:0}#sheets{zoom:1!important;transform:none!important;margin:0 auto;padding:6mm 0}@media print{#sheets{padding:0}}</style></head><body><div id="sheets">'+sh.innerHTML+'</div></body></html>';
+ const html='<!doctype html><html lang="zh-Hant" class="iosfit"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擺攤DM列印</title>'+(fl?'<link rel="stylesheet" href="'+fl.href+'">':'')+'<style>'+css+'\nhtml,body{height:auto;background:#fff}body{margin:0}#sheets{zoom:1!important;transform:none!important;margin:0 auto;padding:6mm 0}@media print{#sheets{padding:0}}</style></head><body><div id="sheets">'+sh.innerHTML+'</div></body></html>';
  const name="擺攤DM列印-"+new Date().toISOString().slice(0,10)+".html";
  try{const f=new File([html],name,{type:"text/html"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
  download(name,html,"text/html");
