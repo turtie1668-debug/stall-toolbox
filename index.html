@@ -1395,7 +1395,7 @@ function tabData(){
  '<div class="hd">列印</div><p class="note">按「列印／存成 PDF」，紙張選與畫面相同的尺寸、邊界選「無」、勾選「背景圖形」。A5 可放在 A4 印表機以「實際大小」列印後裁切。</p><button class="btn" id="pr2">列印／存成 PDF</button>'+
  '<div class="hd">備份</div><p class="note">商品、庫存、進出貨、銷售紀錄、DM 與小卡設定都存在這台裝置的瀏覽器裡（不會上傳）。換手機或清除瀏覽資料前，請先匯出 JSON；iPhone 可存到「檔案」或用 AirDrop 傳到電腦。</p><div class="row"><button class="btn ghost" id="jOut">匯出全部資料 JSON</button><label class="btn ghost" style="cursor:pointer">匯入資料 JSON<input type="file" accept=".json,application/json" id="jIn" hidden></label></div>'+
  '<div class="hd">庫存</div><div class="two"><label class="f"><span>預設安全量</span><input type="number" min="0" id="sSafe" value="'+esc(S.settings.safeDef)+'"></label></div><label class="chk"><input type="checkbox" id="sAuto"'+(S.settings.autoSold!==false?" checked":"")+'> 庫存歸零時自動在 DM 標示「完售」，補貨後自動取消</label>'+cloudEntry()+'<div class="hd">離線使用</div><p class="note">在電腦上直接雙擊開啟這個檔案就能離線使用。iPhone 需要先把整個資料夾放到 https 網址（例如 GitHub Pages），用 Safari 開啟後按「分享 → 加入主畫面」；之後沒有網路也能開啟。目前狀態：<b id="offS"></b></p>'+'<div class="hd">重設</div><div class="row"><button class="btn warn" id="rsS">載入範例資料</button><button class="btn warn" id="rsE">清空所有商品</button></div>';
- $("#pr2").onclick=()=>window.print();
+ $("#pr2").onclick=()=>printNow();
  $("#catIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;status("讀取型錄中…");try{importCatalog(JSON.parse(await f.text()))}catch(err){alert("無法讀取這個檔案："+err.message)}e.target.value=""};
  $("#jOut").onclick=()=>download("擺攤工具箱備份-"+new Date().toISOString().slice(0,10)+".json",JSON.stringify(S),"application/json");
  $("#jIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!confirm("匯入後會取代目前所有資料（商品、庫存、銷售紀錄），確定？"))return;{const cr=(S.meta||{}).cloudRev;S=normalize(d);S.meta.cloudRev=cr;S.meta.synced=0}cur=null;changed(true);alert("已匯入。")}catch(err){alert("無法讀取："+err.message)}};
@@ -1743,7 +1743,39 @@ function applyZoom(){const z=parseFloat($("#zoom").value)||1;$("#sheets").style.
 $("#zoom").onchange=e=>{try{localStorage.setItem("fox-dm-zoom",e.target.value)}catch(_){}applyZoom()};
 $("#view").onchange=e=>{S.settings.view=e.target.value;changed(true)};
 $("#paper").onchange=e=>{S.settings.paper=e.target.value;changed(true);if(tab==="lay")tabLay()};
-$("#printBtn").onclick=()=>window.print();
+$("#printBtn").onclick=()=>printNow();
+/* ---------- 列印：iOS 主畫面 App 不支援 window.print，提供替代方式 ---------- */
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const STANDALONE=navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+let printSeen=false;addEventListener("beforeprint",()=>{printSeen=true});
+function printNow(){
+ if(typeof dmDirty!=="undefined"&&dmDirty&&typeof render==="function")render();
+ if(IOS&&STANDALONE){printHelp(true);return}
+ printSeen=false;
+ try{window.print()}catch(e){printHelp(false);return}
+ if(IOS)setTimeout(()=>{if(!printSeen&&document.visibilityState==="visible")printHelp(false)},1600);
+}
+function printHelp(app){
+ cur=null;$("#mTitle").textContent="列印／存成 PDF";
+ $("#mBody").innerHTML=(app?'<p class="note"><b>從主畫面打開的「擺攤工具箱」App，iPhone／iPad 不允許網頁叫出列印視窗</b>，所以按鈕沒有反應。請用下面任一種方式：</p>':'<p class="note">這個瀏覽器沒有叫出列印視窗。可以改用瀏覽器自己的列印功能，或下載列印檔：</p>')+
+ '<div class="hd">方式一：下載列印檔（最簡單）</div><p class="note">會產生一個只有 DM／小卡版面的檔案。存到「檔案」後點開，按左下角「分享」→「列印」；在列印畫面用兩指放大預覽，再按「分享」→「儲存到檔案」就是 PDF。</p><button class="btn" id="pfOut">下載列印檔</button>'+
+ (app?'<div class="hd">方式二：改用 Safari 開啟</div><p class="note">主畫面 App 和 Safari 的資料是分開存的。先在 App 裡按「☁ 雲端同步」上傳（或在「資料／列印」匯出 JSON），再用 Safari 打開網址、同步或匯入後，按網址列的「分享」→「列印」。</p><div class="row"><button class="btn ghost" id="pfUrl">複製網址</button></div>'
+ :'<div class="hd">方式二：用瀏覽器選單列印</div><p class="note">Safari：網址列的「分享」→「列印」。Chrome／Edge：「⋯」或「分享」→「列印」。Firefox：「☰」→「分享」→「列印」。</p>')+
+ '<div class="hd">列印設定</div><p class="note">iPhone 的列印畫面按「選項」可選紙張大小（A5／A4）；iOS 會自動加白邊並縮放，需要無邊界、實際尺寸時，建議存成 PDF 後用電腦列印。</p>';
+ $("#modal").hidden=false;
+ $("#pfOut").onclick=printFile;
+ const u=$("#pfUrl");if(u)u.onclick=async()=>{const url=location.href.split("#")[0];try{await navigator.clipboard.writeText(url);toast("已複製網址")}catch(_){prompt("複製這個網址到 Safari：",url)}};
+}
+async function printFile(){
+ if(typeof dmDirty!=="undefined"&&dmDirty&&typeof render==="function")render();
+ const sh=$("#sheets");if(!sh||!sh.children.length){alert("目前沒有可列印的頁面");return}
+ const css=[...document.querySelectorAll("style")].map(x=>x.textContent).join("\n");
+ const fl=document.querySelector('link[href*="fonts.googleapis"]');
+ const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>擺攤DM列印</title>'+(fl?'<link rel="stylesheet" href="'+fl.href+'">':'')+'<style>'+css+'\nhtml,body{height:auto;background:#fff}body{margin:0}#sheets{zoom:1!important;transform:none!important;margin:0 auto;padding:6mm 0}@media print{#sheets{padding:0}}</style></head><body><div id="sheets">'+sh.innerHTML+'</div></body></html>';
+ const name="擺攤DM列印-"+new Date().toISOString().slice(0,10)+".html";
+ try{const f=new File([html],name,{type:"text/html"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return}}catch(e){if(e&&e.name==="AbortError")return}
+ download(name,html,"text/html");
+}
 
 /* =====================================================================
    擺攤工具箱 — 收銀台、進銷存、報表 (share S with the DM generator)
