@@ -2178,7 +2178,11 @@ function go(m){if(!NAV.some(n=>n[0]===m))m="pos";MOD=m;try{localStorage.setItem(
  if(m==="dm"){renderTab();if(dmDirty){dmDirty=false;render()}}else redraw()}
 function redraw(){({pos:drawPos,inv:drawInv,in:drawIn,rep:drawRep,ev:drawEv})[MOD]&&({pos:drawPos,inv:drawInv,in:drawIn,rep:drawRep,ev:drawEv})[MOD]()}
 function netState(){const el=$("#netp");if(!el)return;const sw=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
- el.className="netp"+(sw?" on":"");el.textContent=(navigator.onLine?"線上":"離線中")+(sw?" · 可離線":location.protocol==="file:"?" · 本機檔":"")}
+ el.className="netp"+(sw?" on":"");el.textContent=(navigator.onLine?"線上":"離線中")+(sw?" · 可離線":location.protocol==="file:"?" · 本機檔":"")+" · "+APP_VER}
+const APP_VER="v22";
+function updBanner(){if($("#updB"))return;const b=document.createElement("button");b.id="updB";b.type="button";b.textContent="新版本已下載，點這裡更新";
+ b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));white-space:nowrap;z-index:9999;background:#111;color:#fff;border:2px solid #fff;box-shadow:0 0 0 2px #111;padding:10px 16px;font:700 .9rem var(--f-body);cursor:pointer";
+ b.onclick=()=>location.reload();document.body.appendChild(b)}
 
 /* ---------- modal product editor ---------- */
 function openEditor(p){cur=null;$("#mTitle").textContent=p.name||"商品";$("#mBody").innerHTML=editor(p);$("#modal").hidden=false;
@@ -2493,7 +2497,9 @@ async function boot(){try{const z=localStorage.getItem("fox-dm-zoom");if(z)$("#z
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(MOD==="dm")render();else dmDirty=true});
  status(DB.db?(d?"已載入上次的資料":"範例資料 · 修改後會自動儲存"):"⚠ 這個瀏覽器無法本機儲存，請記得匯出 JSON");
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(_){}
- if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(netState).catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",netState)}
+ if("serviceWorker" in navigator&&(location.protocol==="https:"||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){const hadSW=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(reg=>{document.addEventListener("visibilitychange",()=>{if(!document.hidden)reg.update().catch(()=>{})});return navigator.serviceWorker.ready}).then(netState).catch(()=>{});
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{netState();if(hadSW)updBanner()})}
  const autoOk=()=>CLOUD.auto&&cloudOn();addEventListener("online",()=>{netState();updBadge();if(autoOk())cloudSync("auto")});addEventListener("offline",()=>{netState();updBadge()});document.addEventListener("visibilitychange",()=>{if(!autoOk())return;if(document.hidden){if(dirty())cloudSync("auto")}else if(Date.now()-((S.meta||{}).syncAt||0)>30000)cloudSync("auto")});setInterval(updBadge,60000);if(autoOk())cloudSync("auto")}
 boot();
 </script>

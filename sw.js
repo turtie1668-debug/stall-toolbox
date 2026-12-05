@@ -2,11 +2,11 @@
    App files: served from cache first, refreshed in the background when online.
    Google Fonts: cached the first time they load, so the right fonts also show offline.
    Your data never goes through here: it lives in the browser's IndexedDB on the device. */
-const VER = "fox-stall-v21";
+const VER = "fox-stall-v22";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -21,7 +21,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    const net = fetch(req).then(res => {
+    const net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then(res => {
       if (res && res.ok) caches.open(VER).then(c => c.put(req, res.clone()));
       return res;
     }).catch(() => null);
